@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0E1A2F" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A1120" media="(prefers-color-scheme: dark)" />
+  <title>🔔 한·일 피규어 입고 레이더</title>
+  <style>
+    /* ────────────────────────────────────────────────────────────────
+       이 페이지가 될 수 있는 것 셋:
+       1) 큰 활자와 큰 사진의 화보 매거진 — 흰 종이 위 사진, 굵은 제목.
+       2) 오락실 경품 진열장 — 유리장 안쪽 조명, 오렌지 POP 카드.
+       3) 심야 편성표 레이더 — 짙은 네이비 화면에 오렌지 신호.
+       고른 것: 1) 화보 매거진의 흰 종이 면에 3) 딥네이비 제호(마스트헤드)와
+       나루토 오렌지(#E85D04) 신호를 얹었다. 바탕은 라이트 #F2F4F9 / 다크 #0A1120(딥네이비).
+       사진 카드는 한 줄에 한 장(넓은 화면에선 2~3장), 카드 안 모든 줄은 왼쪽 한 선에 맞춰
+       위→아래로 읽는다. 표시 글자는 Black Han Sans, 읽는 글자는 Pretendard.
+       상태는 배지 색으로 가른다: 🟢 지금 입고 = 초록(--now-bg), 🕒 한국 예정 = 주황(b-plan),
+       🕒 일본 출시 = 네이비(b-jp). 첫 화면(기본 탭)은 '입고됨 (현재 매장 확인)'.
+       ──────────────────────────────────────────────────────────────── */
+    :root {
+      --ground: #F2F4F9;
+      --card: #FFFFFF;
+      --fill: #EDF0F6;
+      --text: #0D1626;
+      --quiet: #54607A;
+      --key: #0D1626;
+      --on-key: #FFFFFF;
+      --navy: #0E1A2F;
+      --navy-2: #16274A;
+      --on-navy: #FFFFFF;
+      --on-navy-quiet: #C3CDE0;
+      --accent: #E85D04;        /* 큰 글씨·강조 선 (흰 바탕 대비 3.5:1 → 24px↑/굵은 글씨만) */
+      --accent-ink: #B44600;    /* 흰 바탕 작은 글씨용 (5.5:1) */
+      --accent-soft: #FFEBDD;
+      --plan-bg: #FFE3CC;
+      --plan-ink: #8F3500;
+      --now-bg: #0F7A45;        /* 🟢 지금 입고 (흰 글씨 대비 5.4:1) */
+      --now-ink: #FFFFFF;
+      --jp-bg: #0E1A2F;
+      --jp-ink: #FFFFFF;
+      --ok: #0F7A45;
+      --ok-soft: rgba(15, 122, 69, .10);
+      --radius: 20px;
+      --radius-s: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #0A1120;
+        --card: #121C30;
+        --fill: #1B2840;
+        --text: #F2F5FA;
+        --quiet: #A9B5CB;
+        --key: #F2F5FA;
+        --on-key: #0D1626;
+        --navy: #131F38;
+        --navy-2: #1B2B4C;
+        --on-navy: #FFFFFF;
+        --on-navy-quiet: #C3CDE0;
+        --accent: #FF7A1A;
+        --accent-ink: #FFA15C;
+        --accent-soft: rgba(255, 122, 26, .16);
+        --plan-bg: rgba(255, 122, 26, .22);
+        --plan-ink: #FFB27A;
+        --now-bg: #34C27A;        /* 다크: 밝은 초록 바탕에 짙은 글씨 (대비 7.9:1) */
+        --now-ink: #062015;
+        --jp-bg: #3B5688;
+        --jp-ink: #FFFFFF;
+        --ok: #34C27A;
+        --ok-soft: rgba(52, 194, 122, .16);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    img { display: block; max-width: 100%; }
+    .display { font-family: "Black Han Sans", Pretendard, sans-serif; font-weight: 400; letter-spacing: -.01em; }
+    .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+    /* ── 제호(마스트헤드) ─────────────────────────────── */
+    .mast {
+      background: var(--navy);
+      background-image: radial-gradient(120% 95% at 96% -8%, rgba(232, 93, 4, .42), transparent 58%),
+                        linear-gradient(165deg, #0E1A2F 0%, #13264A 100%);
+      color: var(--on-navy);
+      padding: calc(22px + env(safe-area-inset-top, 0px)) 0 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .mast { background-image: radial-gradient(120% 95% at 96% -8%, rgba(255, 122, 26, .34), transparent 58%),
+                               linear-gradient(165deg, #0F1A30 0%, #162748 100%); }
+    }
+    .mast h1 {
+      margin: 0;
+      font-size: clamp(29px, 7.6vw, 44px);
+      line-height: 1.14;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+    .mast-date {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--on-navy-quiet);
+      letter-spacing: -.01em;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+    @media (min-width: 640px) {
+      .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    }
+    .kpi {
+      background: rgba(255, 255, 255, .09);
+      border-radius: 14px;
+      padding: 11px 13px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .kpi-n { font-size: clamp(27px, 7vw, 34px); line-height: 1.05; color: #FFFFFF; }
+    .kpi--now .kpi-n { color: #9FF0C6; }
+    .kpi--wish .kpi-n { color: #FFB27A; }
+    .kpi-l { font-size: 13px; font-weight: 700; color: var(--on-navy-quiet); line-height: 1.3; }
+    .kpi-l small { font-size: 12px; font-weight: 600; }
+
+    /* ── 필터 바 ─────────────────────────────────────── */
+    .filters {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--ground);
+      background: color-mix(in srgb, var(--ground) 93%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      padding: 10px 0 8px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    }
+    .filters .wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+      padding: 1px 0 2px;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .12s ease-out, background-color .16s ease-out, color .16s ease-out;
+    }
+    .chip:active { transform: scale(.96); }
+    .chip-n {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      margin-left: 6px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      transition: background-color .16s ease-out, color .16s ease-out;
+    }
+    .chip.is-zero { background: var(--fill); color: var(--quiet); }
+    .chip.is-zero .chip-n { background: var(--card); color: var(--quiet); }
+    .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+    .chip[aria-pressed="true"] .chip-n { background: var(--fill); color: var(--text); }
+    .chip--now[aria-pressed="true"] { background: var(--now-bg); color: var(--now-ink); }
+
+    /* ── 2단 체인 → 지점 필터: Row 2 (선택한 체인의 지점 줄) ── */
+    .chip-row--branch {
+      position: relative;
+      margin-left: 2px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      animation: branch-in .18s ease-out;
+    }
+    .chip-row--branch .chip {
+      padding: 0 14px;
+      font-size: 14.5px;
+      box-shadow: inset 0 0 0 1.5px var(--accent-soft);
+    }
+    .chip-row--branch .chip.is-zero { box-shadow: none; }
+    .chip-row--branch .chip[aria-pressed="true"] {
+      background: var(--key);
+      color: var(--on-key);
+      box-shadow: none;
+    }
+    .chip-row--branch .chip[aria-pressed="true"] .chip-n { background: var(--fill); color: var(--text); }
+    .branch-empty {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--quiet);
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    @keyframes branch-in {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chip-row--branch { animation: none; }
+      .chip { transition: none; }
+    }
+
+    /* ── 카드 그리드 ─────────────────────────────────── */
+    main { padding-top: 6px; padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+    .count {
+      margin: 4px 2px 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--quiet);
+    }
+    .view-note {
+      margin: 0 2px 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--quiet);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    }
+    @media (min-width: 1060px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .shot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+    }
+    .shot .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      box-shadow: 0 3px 12px rgb(0 0 0 / .28);
+    }
+    .b-now { background: var(--now-bg); color: var(--now-ink); }
+    .b-jp { background: var(--jp-bg); color: var(--jp-ink); }
+    .b-plan { background: var(--plan-bg); color: var(--plan-ink); }
+    .b-owned { background: var(--ok); color: #FFFFFF; }
+
+    .wish {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .94);
+      color: #0D1626;
+      box-shadow: 0 4px 14px rgb(0 0 0 / .24);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .12s ease-out, background-color .16s ease-out, color .16s ease-out;
+    }
+    .wish svg { width: 24px; height: 24px; }
+    .wish svg path { fill: transparent; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; transition: fill .16s ease-out; }
+    .wish[aria-pressed="true"] { background: var(--accent); color: #FFFFFF; }
+    .wish[aria-pressed="true"] svg path { fill: #FFFFFF; stroke: #FFFFFF; }
+    .wish:active { transform: scale(.92); }
+    @keyframes wish-pop {
+      0% { transform: scale(.82); }
+      55% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .wish.just { animation: wish-pop .34s ease-out; }
+
+    .body {
+      padding: 15px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+    }
+    .plain-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wish--inline {
+      position: static;
+      width: 48px;
+      height: 48px;
+      background: var(--fill);
+      color: var(--quiet);
+      box-shadow: none;
+    }
+    .wish--inline[aria-pressed="true"] { color: #FFFFFF; }
+
+    .work {
+      align-self: flex-start;
+      margin: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .name {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.28;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    .note {
+      margin: -3px 0 0;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--accent-ink);
+    }
+    .facts {
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 5px;
+    }
+    .facts li {
+      display: grid;
+      grid-template-columns: 3.4em minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      font-size: 15.5px;
+      line-height: 1.42;
+    }
+    .facts .k { font-size: 13px; font-weight: 700; color: var(--quiet); }
+    .facts .v { font-weight: 700; }
+    .facts .v--price { font-weight: 800; font-size: 17px; color: var(--accent-ink); }
+
+    .lineup {
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 5px;
+    }
+    .lineup li {
+      background: var(--fill);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .go {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-s);
+      background: var(--fill);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .12s ease-out;
+    }
+    .go::after { content: "→"; font-weight: 700; }
+    .go:active { transform: scale(.97); }
+
+    .empty {
+      margin: 8px 0 4px;
+      padding: 26px 18px;
+      border-radius: var(--radius);
+      background: var(--card);
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--quiet);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-msg { margin: 0; }
+    .empty-reset {
+      min-height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--key);
+      color: var(--on-key);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .12s ease-out;
+    }
+    .empty-reset:active { transform: scale(.96); }
+
+    /* ── 보유 중 (오사카 수확) ───────────────────────── */
+    .owned {
+      margin-top: 22px;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 16px 16px;
+    }
+    .owned-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .owned h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+    }
+    .owned h2 small { font-family: Pretendard, sans-serif; font-size: 15px; font-weight: 800; color: var(--quiet); letter-spacing: -.01em; }
+    .owned-n { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .owned-note {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+    .owned-note strong { color: var(--text); font-weight: 800; }
+    .owned-chips {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .owned-chips li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .owned-chips li::before {
+      content: "✓";
+      color: var(--ok);
+      font-weight: 900;
+    }
+
+    /* ── 매장·체크 링크 ──────────────────────────────── */
+    .links {
+      margin-top: 22px;
+      background: var(--navy);
+      background-image: radial-gradient(130% 80% at 100% 0%, rgba(232, 93, 4, .22), transparent 60%);
+      color: var(--on-navy);
+      border-radius: var(--radius);
+      padding: 20px 16px 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .links { background-image: radial-gradient(130% 80% at 100% 0%, rgba(255, 122, 26, .18), transparent 60%); }
+    }
+    .links h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+    .links-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-navy-quiet);
+    }
+    .link-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .link-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .link-list a {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-height: 56px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .1);
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: transform .12s ease-out, background-color .16s ease-out;
+    }
+    .link-list a:active { transform: scale(.98); background: rgba(255, 255, 255, .16); }
+    .l-name { font-size: 16.5px; font-weight: 800; line-height: 1.32; letter-spacing: -.01em; }
+    .l-desc { font-size: 13.5px; font-weight: 600; color: var(--on-navy-quiet); line-height: 1.38; }
+    .links-group {
+      margin: 18px 0 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+      color: #FFFFFF;
+    }
+
+    .web-note {
+      margin: 14px 0 0;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .1);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .foot {
+      margin: 22px 2px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      line-height: 1.55;
+    }
+    .foot p { margin: 0; }
+    .foot p + p { margin-top: 3px; }
+  </style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <h1 class="display">🔔 한·일 피규어 입고 레이더</h1>
+    <p class="mast-date">2026-12-21 기준 · 매주 화·목·금 갱신 기준</p>
+    <div class="kpis" aria-label="요약">
+      <div class="kpi kpi--now"><span class="kpi-n display" id="kpi-now">28</span><span class="kpi-l">🟢 지금 입고됨</span></div>
+      <div class="kpi"><span class="kpi-n display" id="kpi-soon">7</span><span class="kpi-l">🕒 입고 예정</span></div>
+      <div class="kpi"><span class="kpi-n display" id="kpi-owned">5</span><span class="kpi-l">보유 중<small>(오사카)</small></span></div>
+      <div class="kpi kpi--wish"><span class="kpi-n display" id="kpi-wish">0</span><span class="kpi-l">⭐ 찜</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="filters" aria-label="필터">
+  <div class="wrap">
+    <div class="chip-row" role="group" aria-label="입고 상태">
+      <button type="button" class="chip chip--now" data-tab="now" aria-pressed="true" aria-label="입고됨 (현재 매장 확인)">🟢 입고됨 (현재 매장)</button>
+      <button type="button" class="chip" data-tab="soon" aria-pressed="false">🕒 입고 예정</button>
+      <button type="button" class="chip" data-tab="wish" aria-pressed="false">⭐ 찜</button>
+      <button type="button" class="chip" data-tab="all" aria-pressed="false">전체</button>
+    </div>
+    <!-- ── 2단 체인 → 지점 필터 ───────────────────────────────────────
+         Row 1 = 체인/구분 (data-chain), Row 2 = 선택한 체인의 지점 (data-branch).
+         카드·칩 모두 공백 구분 토큰으로 여러 값 동시 매칭. 지점 토큰은 체인 접두어로 다른 체인과 섞이지 않게 한다.
+
+         [카드 data-chain → data-branch 토큰 지도 — 35장]
+         · moran (1): hidan-kakuzu → 지점 없음
+         · unknown (2): sakura, frieren → 지점 없음
+         · kr-preorder (4): deidara, sasori, tsunade, sasuke → 지점 없음
+         · jp-release (3): zenos, hanayama, douma → 지점 없음
+         · wakuwaku (0): 아직 확인된 입고 없음 → 지점 토큰 없음 (Row 2는 안내 문구만)
+         · funcity (19):
+             funcity-suwon (18) ← 카드 표기 "펀시티 수원매장 (스타필드 수원)"
+               suwon-manhattan, suwon-eren, suwon-yui, suwon-melffy, suwon-frieren-hw,
+               suwon-giyu-lum, suwon-sanji, suwon-zoro, suwon-pokemon, suwon-kaneki,
+               suwon-giyu-kyoko, suwon-miku-cosmic, suwon-texas, suwon-jjk, suwon-conan,
+               suwon-nezuko, suwon-sessho, miku-xmas (짱오락실 겸용)
+             funcity-kondae (1) ← 카드 표기 "펀시티 건대점"
+               fencity (12/18 방문 영상 라인업)
+         · zzang (7): 카드 매장 표기 그대로
+             zzang-gangnam (2) ← "짱오락실 강남점": maomao, jinshi
+             zzang-gangnam2 (1) ← "짱오락실 강남2호점": miku-xmas
+             zzang-gangdong (1) ← "짱오락실 강동 이케아점": miku-xmas
+             zzang-songdo (2) ← "짱오락실 송도 트리플스트리트점": nezuko, miku-minstrel
+             zzang-wolmi (1) ← "짱오락실 월미 짱랜드": miku-moko
+             zzang-daejeon (2) ← "짱오락실 대전점": naruto-minato, miku-moko
+           ※ miku-xmas = data-chain "zzang funcity" · data-branch "zzang-gangdong zzang-gangnam2 funcity-suwon"
+           ※ miku-moko = 짱오락실 월미 짱랜드 12/19 · 대전점 12/18 → 두 지점 모두 매칭
+         새 입고 추가 시: 카드에 data-chain · data-branch 토큰을 넣고, 새 지점이면 Row 2에
+         data-parent="<체인>" · data-branch="<체인>-<지점>" · data-label="<카드 표기 지점명>" 칩을 추가한다. -->
+    <div class="chip-row" id="chain-row" role="group" aria-label="체인별 필터">
+      <button type="button" class="chip chip--chain" data-chain="all" data-label="체인 전체" aria-pressed="true" aria-label="체인 전체 28건">전체<span class="chip-n" aria-hidden="true">28</span></button>
+      <button type="button" class="chip chip--chain" data-chain="funcity" data-label="펀시티" aria-pressed="false" aria-label="펀시티 19건">펀시티<span class="chip-n" aria-hidden="true">19</span></button>
+      <button type="button" class="chip chip--chain" data-chain="zzang" data-label="짱오락실" aria-pressed="false" aria-label="짱오락실 7건">짱오락실<span class="chip-n" aria-hidden="true">7</span></button>
+      <button type="button" class="chip chip--chain is-zero" data-chain="wakuwaku" data-label="와쿠와쿠" aria-pressed="false" aria-label="와쿠와쿠 0건">와쿠와쿠<span class="chip-n" aria-hidden="true">0</span></button>
+      <button type="button" class="chip chip--chain" data-chain="moran" data-label="모란 피규어던전" aria-pressed="false" aria-label="모란 피규어던전 1건">모란 피규어던전<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--chain is-zero" data-chain="kr-preorder" data-label="국내 예약/발매" aria-pressed="false" aria-label="국내 예약/발매 0건">국내 예약/발매<span class="chip-n" aria-hidden="true">0</span></button>
+      <button type="button" class="chip chip--chain is-zero" data-chain="jp-release" data-label="일본 발매" aria-pressed="false" aria-label="일본 발매 0건">일본 발매<span class="chip-n" aria-hidden="true">0</span></button>
+      <button type="button" class="chip chip--chain" data-chain="unknown" data-label="지점 미확인" aria-pressed="false" aria-label="지점 미확인 2건">지점 미확인<span class="chip-n" aria-hidden="true">2</span></button>
+    </div>
+    <!-- Row 2 — 체인을 고르면 펼쳐지는 지점 줄. 기본은 hidden, 지점 없는 구분(전체·모란·예약/발매·일본 발매·지점 미확인)에선 숨기고 branch='all'로 초기화 -->
+    <div class="chip-row chip-row--branch" id="branch-row" role="group" aria-label="지점별 필터" hidden>
+      <button type="button" class="chip chip--branch" data-branch="all" data-label="지점 전체" aria-pressed="true" aria-label="지점 전체 0건">전체<span class="chip-n" aria-hidden="true">0</span></button>
+      <button type="button" class="chip chip--branch" data-branch="funcity-suwon" data-parent="funcity" data-label="스타필드 수원점" aria-pressed="false" aria-label="스타필드 수원점 18건">스타필드 수원점<span class="chip-n" aria-hidden="true">18</span></button>
+      <button type="button" class="chip chip--branch" data-branch="funcity-kondae" data-parent="funcity" data-label="건대점" aria-pressed="false" aria-label="건대점 1건">건대점<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-gangnam" data-parent="zzang" data-label="강남점" aria-pressed="false" aria-label="강남점 2건">강남점<span class="chip-n" aria-hidden="true">2</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-gangnam2" data-parent="zzang" data-label="강남2호점" aria-pressed="false" aria-label="강남2호점 1건">강남2호점<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-gangdong" data-parent="zzang" data-label="강동 이케아점" aria-pressed="false" aria-label="강동 이케아점 1건">강동 이케아점<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-songdo" data-parent="zzang" data-label="송도 트리플스트리트점" aria-pressed="false" aria-label="송도 트리플스트리트점 2건">송도 트리플스트리트점<span class="chip-n" aria-hidden="true">2</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-wolmi" data-parent="zzang" data-label="월미 짱랜드" aria-pressed="false" aria-label="월미 짱랜드 1건">월미 짱랜드<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-daejeon" data-parent="zzang" data-label="대전점" aria-pressed="false" aria-label="대전점 2건">대전점<span class="chip-n" aria-hidden="true">2</span></button>
+      <span class="branch-empty" id="branch-empty" hidden>아직 확인된 지점 입고 없음</span>
+    </div>
+    <div class="chip-row" role="group" aria-label="작품">
+      <button type="button" class="chip chip--work" data-work="all" data-label="전체" aria-pressed="true" aria-label="전체 35건">전체<span class="chip-n" aria-hidden="true">35</span></button>
+      <button type="button" class="chip chip--work" data-work="naruto" data-label="나루토" aria-pressed="false" aria-label="나루토 7건">나루토<span class="chip-n" aria-hidden="true">7</span></button>
+      <button type="button" class="chip chip--work" data-work="miku" data-label="하츠네 미쿠" aria-pressed="false" aria-label="하츠네 미쿠 6건">하츠네 미쿠<span class="chip-n" aria-hidden="true">6</span></button>
+      <button type="button" class="chip chip--work" data-work="kime" data-label="귀멸의 칼날" aria-pressed="false" aria-label="귀멸의 칼날 5건">귀멸의 칼날<span class="chip-n" aria-hidden="true">5</span></button>
+      <button type="button" class="chip chip--work" data-work="frieren" data-label="장송의 프리렌" aria-pressed="false" aria-label="장송의 프리렌 3건">장송의 프리렌<span class="chip-n" aria-hidden="true">3</span></button>
+      <button type="button" class="chip chip--work" data-work="jjk" data-label="주술회전" aria-pressed="false" aria-label="주술회전 2건">주술회전<span class="chip-n" aria-hidden="true">2</span></button>
+      <button type="button" class="chip chip--work" data-work="apothecary" data-label="약사의 혼잣말" aria-pressed="false" aria-label="약사의 혼잣말 2건">약사의 혼잣말<span class="chip-n" aria-hidden="true">2</span></button>
+      <button type="button" class="chip chip--work" data-work="onepiece" data-label="원피스" aria-pressed="false" aria-label="원피스 2건">원피스<span class="chip-n" aria-hidden="true">2</span></button>
+      <button type="button" class="chip chip--work" data-work="aot" data-label="진격의 거인" aria-pressed="false" aria-label="진격의 거인 2건">진격의 거인<span class="chip-n" aria-hidden="true">2</span></button>
+      <button type="button" class="chip chip--work" data-work="tokyoghoul" data-label="도쿄구울" aria-pressed="false" aria-label="도쿄구울 1건">도쿄구울<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="conan" data-label="명탐정 코난" aria-pressed="false" aria-label="명탐정 코난 1건">명탐정 코난<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="inuyasha" data-label="이누야샤" aria-pressed="false" aria-label="이누야샤 1건">이누야샤<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="umamusume" data-label="우마무스메" aria-pressed="false" aria-label="우마무스메 1건">우마무스메<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="keion" data-label="케이온!" aria-pressed="false" aria-label="케이온! 1건">케이온!<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="pokemon" data-label="포켓몬" aria-pressed="false" aria-label="포켓몬 1건">포켓몬<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="arknights" data-label="명일방주" aria-pressed="false" aria-label="명일방주 1건">명일방주<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="onepunch" data-label="원펀맨" aria-pressed="false" aria-label="원펀맨 1건">원펀맨<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="baki" data-label="바키" aria-pressed="false" aria-label="바키 1건">바키<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="madoka" data-label="마도카 마기카" aria-pressed="false" aria-label="마도카 마기카 1건">마도카 마기카<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--work" data-work="fencity" data-label="펀시티 라인업" aria-pressed="false" aria-label="펀시티 라인업 1건">펀시티 라인업<span class="chip-n" aria-hidden="true">1</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="count" id="count" aria-live="polite">28건 표시 중 · 전체 35건</p>
+  <p class="view-note" id="view-note">지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/19 기준</p>
+
+  <section class="grid" id="grid" aria-label="피규어 입고 카드">
+
+    <!-- ─────────── 🟢 입고됨 (현재 매장 확인) ─────────── -->
+
+    <!-- 1. 제일복권 히단·카쿠즈 편 (재판매) · 성남 모란 피규어던전 -->
+    <article class="card" data-id="hidan-kakuzu" data-work="naruto" data-chain="moran" data-branch="" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/hidan-kakuzu.webp" alt="제일복권 나루토 질풍전 히단·카쿠즈 편 재판매 이미지" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="hidan-kakuzu" aria-pressed="false" aria-label="제일복권 히단·카쿠즈 편 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">제일복권 히단·카쿠즈 편 (재판매)</h3>
+        <p class="note">라스트원: 나루토 풍둔 나선수리검 · 모란 피규어던전!</p>
+        <ul class="facts">
+          <li><span class="k">매장</span><span class="v">성남 모란 피규어던전</span></li>
+          <li><span class="k">입고</span><span class="v">26.12 재판매 확인</span></li>
+          <li><span class="k">가격</span><span class="v v--price">1회 790엔 · 국내 쿠지</span></li>
+        </ul>
+        <a class="go" href="https://duckarchive.kr/places/341fcf56-b054-4e0e-b7b1-d45eb85d5e35">피규어던전 확인</a>
+      </div>
+    </article>
+
+    <!-- 2. 나루토 질풍전 나루토 & 나미카제 미나토 피구노 -->
+    <article class="card" data-id="naruto-minato" data-work="naruto" data-chain="zzang" data-branch="zzang-daejeon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/naruto-minato.webp" alt="나루토 질풍전 나루토 &amp; 나미카제 미나토 피구노 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="naruto-minato" aria-pressed="false" aria-label="나루토 &amp; 나미카제 미나토 피구노 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">나루토 질풍전 나루토 &amp; 나미카제 미나토 피구노</h3>
+        <p class="note">대전점 입고 기록은 10/30 — 최신 재고는 매장 확인</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">반프레스토 Figuno</span></li>
+          <li><span class="k">일본</span><span class="v">26.11.25 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 11cm</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 대전점 · 10/30 입고 기록</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/">뽑킹 짱오락실 입고</a>
+      </div>
+    </article>
+
+    <!-- 3. 하루노 사쿠라 VIBRATION STARS -->
+    <article class="card" data-id="sakura" data-work="naruto" data-chain="unknown" data-branch="" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/sakura.jpg" alt="하루노 사쿠라 VIBRATION STARS 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="sakura" aria-pressed="false" aria-label="하루노 사쿠라 VIBRATION STARS 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">하루노 사쿠라 VIBRATION STARS</h3>
+        <p class="note">한국 입고 완료 · 지점별 재고는 미확인</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">26.10.06 출시</span></li>
+          <li><span class="k">한국</span><span class="v">입고 완료</span></li>
+          <li><span class="k">크기</span><span class="v">약 14cm</span></li>
+          <li><span class="k">가격</span><span class="v v--price">정가 23,000원</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+      </div>
+    </article>
+
+    <!-- 4. 귀멸의 칼날 카마도 네즈코 피규어리즘 알파 혈귀화 진행 Ver. -->
+    <article class="card" data-id="nezuko" data-work="kime" data-chain="zzang" data-branch="zzang-songdo" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/nezuko.jpg" alt="귀멸의 칼날 카마도 네즈코 피규어리즘 알파 혈귀화 진행 Ver. 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="nezuko" aria-pressed="false" aria-label="귀멸의 칼날 카마도 네즈코 피규어리즘 알파 혈귀화 진행 Ver. 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">귀멸의 칼날</p>
+        <h3 class="name">귀멸의 칼날 카마도 네즈코 피규어리즘 알파 혈귀화 진행 Ver.</h3>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 FIGURIZMα</span></li>
+          <li><span class="k">일본</span><span class="v">26.09.04 출시</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 송도 트리플스트리트점 · 12/12 입고</span></li>
+          <li><span class="k">시세</span><span class="v v--price">27,000~39,000원</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/f/demon-slayer-kamado-nezuko-figurizm-alpha-demon-advancing/">뽑킹 입고·공략 보기</a>
+      </div>
+    </article>
+
+    <!-- 5. 하츠네 미쿠 하이 프리미엄 모코모코 크리스마스 Ver. -->
+    <article class="card" data-id="miku-moko" data-work="miku" data-chain="zzang" data-branch="zzang-wolmi zzang-daejeon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/miku-moko.webp" alt="하츠네 미쿠 하이 프리미엄 모코모코 크리스마스 Ver. 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="miku-moko" aria-pressed="false" aria-label="하츠네 미쿠 하이 프리미엄 모코모코 크리스마스 Ver. 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">하츠네 미쿠</p>
+        <h3 class="name">하츠네 미쿠 하이 프리미엄 모코모코 크리스마스 Ver.</h3>
+        <p class="note">포근포근 크리스마스 Ver. · 전 1종</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 하이 프리미엄</span></li>
+          <li><span class="k">일본</span><span class="v">26.12.11 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 21cm (5×21cm)</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 월미 짱랜드 12/19 · 대전점 12/18</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/f/hatsune-miku-hpm-mokomoko-christmas/">뽑킹 입고·공략 보기</a>
+      </div>
+    </article>
+
+    <!-- 6. 하츠네 미쿠 피규어리즘 알파 크리스마스 2026 -->
+    <article class="card" data-id="miku-xmas" data-work="miku" data-chain="zzang funcity" data-branch="zzang-gangdong zzang-gangnam2 funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/miku-xmas.jpg" alt="하츠네 미쿠 피규어리즘 알파 크리스마스 2026 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="miku-xmas" aria-pressed="false" aria-label="하츠네 미쿠 피규어리즘 알파 크리스마스 2026 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">하츠네 미쿠</p>
+        <h3 class="name">하츠네 미쿠 피규어리즘 알파 크리스마스 2026</h3>
+        <p class="note">릴스 소개: 레드 드레스 &amp; 왕관 버전</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 FIGURIZMα</span></li>
+          <li><span class="k">일본</span><span class="v">26.11.27 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 27cm</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 강동 이케아점 12/19 · 강남2호점 11/10 · 펀시티 수원매장 12/21</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/f/hatsune-miku-figurizm-alpha-christmas-2026/">뽑킹 입고·공략 보기</a>
+      </div>
+    </article>
+
+    <!-- 7. 하츠네 미쿠 루미나스타 원더링 민스트럴 -->
+    <article class="card" data-id="miku-minstrel" data-work="miku" data-chain="zzang" data-branch="zzang-songdo" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/miku-minstrel.jpg" alt="하츠네 미쿠 루미나스타 원더링 민스트럴 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="miku-minstrel" aria-pressed="false" aria-label="하츠네 미쿠 루미나스타 원더링 민스트럴 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">하츠네 미쿠</p>
+        <h3 class="name">하츠네 미쿠 루미나스타 원더링 민스트럴</h3>
+        <p class="note">방랑하는 음유시인 · Wandering Minstrel</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 루미나스타</span></li>
+          <li><span class="k">일본</span><span class="v">26.12.18 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 14×21cm</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 송도 트리플스트리트점 · 12/18 입고</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/f/hatsune-miku-luminasta-wandering-minstrel/">뽑킹 입고·공략 보기</a>
+      </div>
+    </article>
+
+    <!-- 8. 약사의 혼잣말 마오마오 여우의 마을 -->
+    <article class="card" data-id="maomao" data-work="apothecary" data-chain="zzang" data-branch="zzang-gangnam" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/maomao.jpg" alt="약사의 혼잣말 마오마오 여우의 마을 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="maomao" aria-pressed="false" aria-label="약사의 혼잣말 마오마오 여우의 마을 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">약사의 혼잣말</p>
+        <h3 class="name">약사의 혼잣말 마오마오 여우의 마을</h3>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">반프레스토</span></li>
+          <li><span class="k">크기</span><span class="v">약 21cm</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 강남점 · 공략영상 확인</span></li>
+          <li><span class="k">가격</span><span class="v v--price">23,000~26,000원</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/f/apothecary-diaries-maomao-figure-fox-village-2/">뽑킹 입고·공략 보기</a>
+      </div>
+    </article>
+
+    <!-- 9. 약사의 혼잣말 진시 브릴리언트 사신 Ver. -->
+    <article class="card" data-id="jinshi" data-work="apothecary" data-chain="zzang" data-branch="zzang-gangnam" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/jinshi.jpg" alt="약사의 혼잣말 진시 브릴리언트 사신 Ver. 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="jinshi" aria-pressed="false" aria-label="약사의 혼잣말 진시 브릴리언트 사신 Ver. 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">약사의 혼잣말</p>
+        <h3 class="name">약사의 혼잣말 진시 브릴리언트 사신 Ver.</h3>
+        <p class="note">할로윈 아트 2025 · 사신 의상</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">시스템 서비스 BRILLIANT</span></li>
+          <li><span class="k">일본</span><span class="v">26.12.4주차 출시 예정</span></li>
+          <li><span class="k">크기</span><span class="v">약 24cm</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 강남점 · 공략영상 확인</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/f/apothecary-diaries-jinshi-brilliant-seasonal-shinigami/">뽑킹 입고·공략 보기</a>
+      </div>
+    </article>
+
+    <!-- 10. 장송의 프리렌 코어풀 드레스 Ver. 리뉴얼 -->
+    <article class="card" data-id="frieren" data-work="frieren" data-chain="unknown" data-branch="" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/frieren.jpg" alt="장송의 프리렌 코어풀 드레스 Ver. 리뉴얼 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="frieren" aria-pressed="false" aria-label="장송의 프리렌 코어풀 드레스 Ver. 리뉴얼 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">장송의 프리렌</p>
+        <h3 class="name">장송의 프리렌 코어풀 드레스 Ver. 리뉴얼</h3>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">타이토 Coreful</span></li>
+          <li><span class="k">일본</span><span class="v">26.12.19 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 18cm</span></li>
+          <li><span class="k">입고</span><span class="v">입고 확인 · 지점 미특정 (공략영상 1)</span></li>
+        </ul>
+        <a class="go" href="https://bbobking.com/f/frieren-frieren-coreful-dress-renewal/">뽑킹 입고·공략 보기</a>
+      </div>
+    </article>
+
+    <!-- 11. 펀시티 건대점 12/18 영상 라인업 -->
+    <article class="card" data-id="fencity" data-work="fencity jjk frieren aot miku" data-chain="funcity" data-branch="funcity-kondae" data-region="kr" data-status="now">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-now">🟢 지금 입고</span>
+          <button type="button" class="wish wish--inline" data-wish="fencity" aria-pressed="false" aria-label="펀시티 건대점 12/18 영상 라인업 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+        </div>
+        <p class="work">펀시티 라인업</p>
+        <h3 class="name">펀시티 건대점 12/18 영상 라인업</h3>
+        <p class="note">나루토는 이번 라인업에 없음</p>
+        <ul class="lineup">
+          <li>드래곤볼 Z 손오천&amp;트랭크스 · 초사이어인 오천크스</li>
+          <li>주술회전 이타도리 유지</li>
+          <li>프리렌 힘멜 · 프리렌</li>
+          <li>진격의 거인 에렌 예거</li>
+          <li>하츠네 미쿠 코튼 캔디</li>
+          <li>짱구 빔 프로젝터 무드등</li>
+        </ul>
+        <ul class="facts">
+          <li><span class="k">매장</span><span class="v">펀시티 건대점</span></li>
+          <li><span class="k">기준</span><span class="v">12/18 방문 영상</span></li>
+        </ul>
+        <a class="go" href="https://crowdview.app/place/funcity-kondae">펀시티 건대점 정보</a>
+      </div>
+    </article>
+
+
+    <!-- ─────────── 펀시티 수원매장 · 2026-12-21 인스타 릴스 (STAGE 01~18) ─────────── -->
+
+    <!-- S01. 우마무스메 맨하탄 카페 Trio-Try-iT · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-manhattan" data-work="umamusume" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-manhattan.webp" alt="우마무스메 프리티 더비 맨하탄 카페 Trio-Try-iT 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-manhattan" aria-pressed="false" aria-label="우마무스메 맨하탄 카페 Trio-Try-iT 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">우마무스메</p>
+        <h3 class="name">우마무스메 맨하탄 카페 Trio-Try-iT</h3>
+        <p class="note">몽환적인 블랙 코트 피규어 · 우마무스메 팬 필수템</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">FuRyu Trio-Try-iT</span></li>
+          <li><span class="k">일본</span><span class="v">26.10.1주차</span></li>
+          <li><span class="k">크기</span><span class="v">약 21cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S02. 진격의 거인 에렌 GigantiX · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-eren" data-work="aot" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-eren.webp" alt="진격의 거인 GigantiX 에렌 예거 진격의 거인 Ver. 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-eren" aria-pressed="false" aria-label="진격의 거인 에렌 GigantiX 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">진격의 거인</p>
+        <h3 class="name">진격의 거인 에렌 GigantiX</h3>
+        <p class="note">GiganTiX 진격의 거인 Ver. · 박스부터 압도적 사이즈</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 GigantiX</span></li>
+          <li><span class="k">일본</span><span class="v">26.11.27 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 24×25cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S03. 케이온! 히라사와 유이 BiCute Dark · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-yui" data-work="keion" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-yui.webp" alt="케이온! 히라사와 유이 BiCute Dark 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-yui" aria-pressed="false" aria-label="케이온! 히라사와 유이 BiCute Dark 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">케이온!</p>
+        <h3 class="name">케이온! 히라사와 유이 BiCute Dark</h3>
+        <p class="note">블랙 드레스 고딕 감성 · 윙크 포즈에 심쿵</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">FuRyu BiCute Dark</span></li>
+          <li><span class="k">일본</span><span class="v">26.10.5주차</span></li>
+          <li><span class="k">크기</span><span class="v">약 23cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S04. 하츠네 미쿠 melffy 코튼 캔디 · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-melffy" data-work="miku" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-melffy.webp" alt="하츠네 미쿠 melffy figure 코튼 캔디 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-melffy" aria-pressed="false" aria-label="하츠네 미쿠 melffy 코튼 캔디 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">하츠네 미쿠</p>
+        <h3 class="name">하츠네 미쿠 melffy 코튼 캔디</h3>
+        <p class="note">민트 드레스 버전 · 박스 표기 melffy (릴스 자막 FIGURIZMα)</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">FuRyu melffy</span></li>
+          <li><span class="k">일본</span><span class="v">26.10.3주차</span></li>
+          <li><span class="k">크기</span><span class="v">약 10.5cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S05. 장송의 프리렌 &amp; 페른 Magic of Halloween · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-frieren-hw" data-work="frieren" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-frieren-hw.webp" alt="장송의 프리렌 프리렌과 페른 Luminasta Magic of Halloween 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-frieren-hw" aria-pressed="false" aria-label="장송의 프리렌 &amp; 페른 Magic of Halloween 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">장송의 프리렌</p>
+        <h3 class="name">장송의 프리렌 &amp; 페른 Magic of Halloween</h3>
+        <p class="note">미니 코스튬 2종 (마녀 코스튬)</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 Luminasta</span></li>
+          <li><span class="k">일본</span><span class="v">26.11.13 출시</span></li>
+          <li><span class="k">크기</span><span class="v">프리렌 11×22 · 페른 13×22cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S06. 귀멸의 칼날 토미오카 기유 Luminasta (각성) · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-giyu-lum" data-work="kime" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-giyu-lum.webp" alt="귀멸의 칼날 토미오카 기유 Luminasta 각성 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-giyu-lum" aria-pressed="false" aria-label="귀멸의 칼날 토미오카 기유 Luminasta (각성) 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">귀멸의 칼날</p>
+        <h3 class="name">귀멸의 칼날 토미오카 기유 Luminasta (각성)</h3>
+        <p class="note">수주의 호흡 · 역동적인 칼 포즈</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 Luminasta</span></li>
+          <li><span class="k">일본</span><span class="v">26.11.20 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 16×15cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S07. 원피스 상디 MAXIMATIC PLUS · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-sanji" data-work="onepiece" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-sanji.jpg" alt="원피스 상디 MAXIMATIC PLUS 킥 포즈 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-sanji" aria-pressed="false" aria-label="원피스 상디 MAXIMATIC PLUS 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">원피스</p>
+        <h3 class="name">원피스 상디 MAXIMATIC PLUS</h3>
+        <p class="note">킥 포즈 · 불꽃 이펙트 박스 디자인</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">반프레스토 MAXIMATIC PLUS</span></li>
+          <li><span class="k">일본</span><span class="v">26.09.03 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 27cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S08. 원피스 롤로노아 조로 MAXIMATIC PLUS · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-zoro" data-work="onepiece" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-zoro.jpg" alt="원피스 롤로노아 조로 MAXIMATIC PLUS 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-zoro" aria-pressed="false" aria-label="원피스 롤로노아 조로 MAXIMATIC PLUS 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">원피스</p>
+        <h3 class="name">원피스 롤로노아 조로 MAXIMATIC PLUS</h3>
+        <p class="note">삼도류 · 루피 디스플레이도 함께!</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">반프레스토 MAXIMATIC PLUS</span></li>
+          <li><span class="k">일본</span><span class="v">26.09.03 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 28cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S09. 포켓몬 피카츄 &amp; 파이리 디오라마 피규어 · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-pokemon" data-work="pokemon" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-pokemon.jpg" alt="펀시티 수원매장에 입고된 포켓몬 피카츄와 파이리 디오라마 피규어 진열 모습" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-pokemon" aria-pressed="false" aria-label="포켓몬 피카츄 &amp; 파이리 디오라마 피규어 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">포켓몬</p>
+        <h3 class="name">포켓몬 피카츄 &amp; 파이리 디오라마 피규어</h3>
+        <p class="note">귀여운 디오라마 피규어 · 컬러풀 박스 인증샷</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">NEW 입고 표기</span></li>
+          <li><span class="k">사진</span><span class="v">릴스 프레임 캡처</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S10. 도쿄구울 카네키 켄 Grandista II · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-kaneki" data-work="tokyoghoul" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-kaneki.jpg" alt="도쿄구울 카네키 켄 Grandista II 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-kaneki" aria-pressed="false" aria-label="도쿄구울 카네키 켄 Grandista II 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">도쿄구울</p>
+        <h3 class="name">도쿄구울 카네키 켄 Grandista II</h3>
+        <p class="note">Grandista 대형 사이즈 · 마스크 포즈 존재감 甲</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">반프레스토 Grandista</span></li>
+          <li><span class="k">일본</span><span class="v">26.06.18 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 27cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S11. 토미오카 기유 &amp; 사쿠라 쿄코 · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-giyu-kyoko" data-work="kime madoka" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-giyu-kyoko.webp" alt="귀멸의 칼날 토미오카 기유 Trio-Try-iT와 마법소녀 마도카 마기카 사쿠라 쿄코 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-giyu-kyoko" aria-pressed="false" aria-label="토미오카 기유 &amp; 사쿠라 쿄코 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">귀멸의 칼날 · 마도카 마기카</p>
+        <h3 class="name">토미오카 기유 &amp; 사쿠라 쿄코</h3>
+        <p class="note">Trio-Try-iT 인기 라인업 · 귀멸 · 마도카 한 번에!</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">FuRyu(기유) · 반프레스토(쿄코)</span></li>
+          <li><span class="k">크기</span><span class="v">기유 18cm · 쿄코 19cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S12. 하츠네 미쿠 Cosmic FIGURIZMα · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-miku-cosmic" data-work="miku" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-miku-cosmic.webp" alt="하츠네 미쿠 Cosmic FIGURIZMα 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-miku-cosmic" aria-pressed="false" aria-label="하츠네 미쿠 Cosmic FIGURIZMα 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">하츠네 미쿠</p>
+        <h3 class="name">하츠네 미쿠 Cosmic FIGURIZMα</h3>
+        <p class="note">FIGURIZMα 우주 감성 · 미쿠 3종 컬렉션 완성</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 FIGURIZMα</span></li>
+          <li><span class="k">일본</span><span class="v">26.10.23 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 22×26cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S13. 명일방주 텍사스 누들 스토퍼 (의지 Ver.) · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-texas" data-work="arknights" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-texas.webp" alt="명일방주 텍사스 누들 스토퍼 의지 Ver. 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-texas" aria-pressed="false" aria-label="명일방주 텍사스 누들 스토퍼 (의지 Ver.) 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">명일방주</p>
+        <h3 class="name">명일방주 텍사스 누들 스토퍼 (의지 Ver.)</h3>
+        <p class="note">누들스토퍼 피규어 · 컵라면 위에 걸터앉기</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">FuRyu 누들 스토퍼</span></li>
+          <li><span class="k">일본</span><span class="v">26.10.2주차</span></li>
+          <li><span class="k">크기</span><span class="v">약 13cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S14. 주술회전 이타도리 유지 &amp; 옷코츠 유타 Trio-Try-iT · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-jjk" data-work="jjk" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-jjk.webp" alt="주술회전 이타도리 유지와 옷코츠 유타 Trio-Try-iT 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-jjk" aria-pressed="false" aria-label="주술회전 이타도리 유지 &amp; 옷코츠 유타 Trio-Try-iT 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">주술회전</p>
+        <h3 class="name">주술회전 이타도리 유지 &amp; 옷코츠 유타 Trio-Try-iT</h3>
+        <p class="note">주술회전 인기 투톱</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">FuRyu Trio-Try-iT</span></li>
+          <li><span class="k">크기</span><span class="v">이타도리 19cm · 옷코츠 20cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S15. 명탐정 코난 아카이 슈이치 &amp; 버번 XrossLink · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-conan" data-work="conan" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-conan.webp" alt="명탐정 코난 아카이 슈이치와 버번 XrossLink 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-conan" aria-pressed="false" aria-label="명탐정 코난 아카이 슈이치 &amp; 버번 XrossLink 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">명탐정 코난</p>
+        <h3 class="name">명탐정 코난 아카이 슈이치 &amp; 버번 XrossLink</h3>
+        <p class="note">인기 캐릭터 피규어 2종 · 코난 팬이라면 놓칠 수 없지</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">세가 XrossLink</span></li>
+          <li><span class="k">일본</span><span class="v">26.10.09 출시</span></li>
+          <li><span class="k">크기</span><span class="v">아카이 9×17 · 버번 10×12cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S16. 귀멸의 칼날 카마도 네즈코 VIBRATION STARS PLUS · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-nezuko" data-work="kime" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-nezuko.jpg" alt="귀멸의 칼날 카마도 네즈코 VIBRATION STARS PLUS 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-nezuko" aria-pressed="false" aria-label="귀멸의 칼날 카마도 네즈코 VIBRATION STARS PLUS 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">귀멸의 칼날</p>
+        <h3 class="name">귀멸의 칼날 카마도 네즈코 VIBRATION STARS PLUS</h3>
+        <p class="note">핑크 박스 인기 폭발</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">반프레스토 VIBRATION STARS PLUS</span></li>
+          <li><span class="k">일본</span><span class="v">24.03.26 출시</span></li>
+          <li><span class="k">크기</span><span class="v">약 13cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- S17. 이누야샤 셋쇼마루 누들 스토퍼 vol.2 · 펀시티 수원매장 -->
+    <article class="card" data-id="suwon-sessho" data-work="inuyasha" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
+      <div class="shot">
+        <img src="./img/suwon-sessho.webp" alt="이누야샤 셋쇼마루 누들 스토퍼 vol.2 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-now">🟢 지금 입고</span>
+        <button type="button" class="wish" data-wish="suwon-sessho" aria-pressed="false" aria-label="이누야샤 셋쇼마루 누들 스토퍼 vol.2 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">이누야샤</p>
+        <h3 class="name">이누야샤 셋쇼마루 누들 스토퍼 vol.2</h3>
+        <p class="note">누들스토퍼 피규어 · 마지막까지 득템 찬스!</p>
+        <ul class="facts">
+          <li><span class="k">제조</span><span class="v">FuRyu 누들 스토퍼</span></li>
+          <li><span class="k">일본</span><span class="v">26.11.2주차</span></li>
+          <li><span class="k">크기</span><span class="v">약 9.5cm</span></li>
+          <li><span class="k">매장</span><span class="v">펀시티 수원매장 (스타필드 수원)</span></li>
+          <li><span class="k">입고</span><span class="v">26.12.21 인스타 릴스</span></li>
+        </ul>
+        <a class="go" href="https://www.instagram.com/reel/DhLrJoET305/">릴스 원본 보기</a>
+      </div>
+    </article>
+
+    <!-- ─────────── 🕒 입고 예정 ─────────── -->
+
+    <!-- 12. Noir Edge Collection 데이다라 (KR 27.01 예정) -->
+    <article class="card" data-id="deidara" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
+      <div class="shot">
+        <img src="./img/deidara.jpg" alt="Noir Edge Collection 데이다라 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-plan">🇰🇷 한국 예정</span>
+        <button type="button" class="wish" data-wish="deidara" aria-pressed="false" aria-label="Noir Edge Collection 데이다라 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">Noir Edge Collection 데이다라</h3>
+        <p class="note">보유 중인 이타치와 같은 시리즈!</p>
+        <ul class="facts">
+          <li><span class="k">한국</span><span class="v">27.01 예정</span></li>
+          <li><span class="k">가격</span><span class="v v--price">대원샵 23,000원</span></li>
+          <li><span class="k">시리즈</span><span class="v">Noir Edge Collection</span></li>
+        </ul>
+        <a class="go" href="https://duckarchive.kr/figure?work=naruto">덕아카이브 나루토 일정</a>
+      </div>
+    </article>
+
+    <!-- 13. Noir Edge Collection 사소리 (KR 27.01 예정) -->
+    <article class="card" data-id="sasori" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
+      <div class="shot">
+        <img src="./img/sasori.jpg" alt="Noir Edge Collection 사소리 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-plan">🇰🇷 한국 예정</span>
+        <button type="button" class="wish" data-wish="sasori" aria-pressed="false" aria-label="Noir Edge Collection 사소리 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">Noir Edge Collection 사소리</h3>
+        <p class="note">아카츠키 3인방 완성!</p>
+        <ul class="facts">
+          <li><span class="k">한국</span><span class="v">27.01 예정</span></li>
+          <li><span class="k">가격</span><span class="v v--price">대원샵 23,000원</span></li>
+          <li><span class="k">시리즈</span><span class="v">Noir Edge Collection</span></li>
+        </ul>
+        <a class="go" href="https://duckarchive.kr/figure?work=naruto">덕아카이브 나루토 일정</a>
+      </div>
+    </article>
+
+    <!-- 14. 츠나데 ~소환술!!~ (KR 26.12~27.01 예정) -->
+    <article class="card" data-id="tsunade" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
+      <div class="shot">
+        <img src="./img/tsunade.jpg" alt="츠나데 소환술 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-plan">🇰🇷 한국 예정</span>
+        <button type="button" class="wish" data-wish="tsunade" aria-pressed="false" aria-label="츠나데 소환술!! 피규어 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">츠나데 ~소환술!!~</h3>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">26.11.12 출시</span></li>
+          <li><span class="k">한국</span><span class="v">26.12~27.01 예정</span></li>
+          <li><span class="k">크기</span><span class="v">약 10cm</span></li>
+          <li><span class="k">가격</span><span class="v v--price">정가 23,000원</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+      </div>
+    </article>
+
+    <!-- 15. 인계조형열전 우치하 사스케 (KR 27.02~03 예정) -->
+    <article class="card" data-id="sasuke" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
+      <div class="shot">
+        <img src="./img/sasuke.jpg" alt="인계조형열전 우치하 사스케 피규어" loading="lazy" decoding="async" />
+        <span class="badge b-plan">🇰🇷 한국 예정</span>
+        <button type="button" class="wish" data-wish="sasuke" aria-pressed="false" aria-label="인계조형열전 우치하 사스케 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">인계조형열전 우치하 사스케</h3>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.01 발매</span></li>
+          <li><span class="k">한국</span><span class="v">27.02~03 예정</span></li>
+          <li><span class="k">가격</span><span class="v v--price">팝업몬스터 22,000원</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+      </div>
+    </article>
+
+    <!-- 16. 원펀맨 Grandista 제노스 (JP 12/22) -->
+    <article class="card" data-id="zenos" data-work="onepunch" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-jp">🇯🇵 일본 출시</span>
+          <button type="button" class="wish wish--inline" data-wish="zenos" aria-pressed="false" aria-label="원펀맨 Grandista 제노스 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+        </div>
+        <p class="work">원펀맨</p>
+        <h3 class="name">원펀맨 Grandista 제노스</h3>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">26.12.22(화) 출시 예정</span></li>
+          <li><span class="k">시리즈</span><span class="v">Grandista</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+      </div>
+    </article>
+
+    <!-- 17. 바키 Grandista 하나야마 (JP 12/22) -->
+    <article class="card" data-id="hanayama" data-work="baki" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-jp">🇯🇵 일본 출시</span>
+          <button type="button" class="wish wish--inline" data-wish="hanayama" aria-pressed="false" aria-label="바키 Grandista 하나야마 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+        </div>
+        <p class="work">바키</p>
+        <h3 class="name">바키 Grandista 하나야마</h3>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">26.12.22(화) 출시 예정</span></li>
+          <li><span class="k">시리즈</span><span class="v">Grandista</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+      </div>
+    </article>
+
+    <!-- 18. 귀멸의 칼날 Grandista 도우마 II (JP 12/24) -->
+    <article class="card" data-id="douma" data-work="kime" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-jp">🇯🇵 일본 출시</span>
+          <button type="button" class="wish wish--inline" data-wish="douma" aria-pressed="false" aria-label="귀멸의 칼날 Grandista 도우마 II 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+        </div>
+        <p class="work">귀멸의 칼날</p>
+        <h3 class="name">귀멸의 칼날 Grandista 도우마 II</h3>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">26.12.24(목) 출시 예정</span></li>
+          <li><span class="k">시리즈</span><span class="v">Grandista</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="empty" id="empty" hidden>
+    <p class="empty-msg" id="empty-msg">이 조건에 맞는 피규어가 없어요.</p>
+    <button type="button" class="empty-reset" id="reset-filters">필터 초기화</button>
+  </div>
+
+  <!-- 보유 중 (오사카 수확) -->
+  <section class="owned" id="owned" aria-label="보유 중 오사카 수확" hidden>
+    <div class="owned-head">
+      <h2 class="display">✅ 보유 중 <small>(오사카 수확)</small></h2>
+      <span class="owned-n" id="owned-n">5종</span>
+    </div>
+    <p class="owned-note">이미 수확 완료! 뽑은 매장·금액 기록은 <strong>🕹️ 피규어 수확 도감</strong>에 따로 있어요.</p>
+    <ul class="owned-chips">
+      <li>VIBRATION STARS 나루토 VII</li>
+      <li>Portrelic 사스케&amp;이타치</li>
+      <li>오로치마루 구치요세</li>
+      <li>만다 소프비</li>
+      <li>Noir Edge 이타치</li>
+    </ul>
+  </section>
+
+  <!-- 매장·체크 링크 -->
+  <section class="links" aria-labelledby="links-h">
+    <h2 class="display" id="links-h">매장 · 체크 링크</h2>
+    <p class="links-sub">입고·일정 확인은 여기서, 실후기·입고 제보는 갤러리까지</p>
+    <ul class="link-list">
+      <li>
+        <a href="https://duckarchive.kr/places/341fcf56-b054-4e0e-b7b1-d45eb85d5e35">
+          <span class="l-name">성남 모란 피규어던전</span>
+          <span class="l-desc">모란역 인근 · 제일복권 히단·카쿠즈 편 재판매 확인 (13:00~22:00)</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://bbobking.com/arcades/bundang-seohyeon/">
+          <span class="l-name">분당 서현 짱오락실</span>
+          <span class="l-desc">블루홀플라자 1층 · 070-7777-3727</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://duckarchive.kr/figure?work=naruto">
+          <span class="l-name">덕아카이브 · 나루토 일정</span>
+          <span class="l-desc">국내 피규어 출시·입고 일정 모음</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://bbobking.com/">
+          <span class="l-name">뽑킹 · 짱오락실 입고</span>
+          <span class="l-desc">짱오락실 매장별 이번 주 입고 소식</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://bsp-prize.jp/">
+          <span class="l-name">반프레스토 공식 스케줄</span>
+          <span class="l-desc">일본 신상 출시일 (Grandista · Noir Edge 등)</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://gall.dcinside.com/mgallery/board/lists?id=bbobah">
+          <span class="l-name">디시 인형뽑기 마이너 갤러리</span>
+          <span class="l-desc">실후기 · 입고 제보 (펀시티 vs 짱오락실 체감 등)</span>
+        </a>
+      </li>
+    </ul>
+    <h3 class="links-group">한국 3대 오락실 공식 인스타</h3>
+    <ul class="link-list">
+      <li>
+        <a href="https://www.instagram.com/zzanggames_official/">
+          <span class="l-name">짱오락실 공식 인스타</span>
+          <span class="l-desc">@zzanggames_official · 신상 입고·매장 소식</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/funcity_adeco_official/">
+          <span class="l-name">펀시티 공식 인스타</span>
+          <span class="l-desc">@funcity_adeco_official · 신상 입고·릴스</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/wakuwaku__official/">
+          <span class="l-name">와쿠와쿠 공식 인스타</span>
+          <span class="l-desc">@wakuwaku__official · 신상 입고·매장 소식</span>
+        </a>
+      </li>
+    </ul>
+    <h3 class="links-group">전국 뽑기방 입고·후기 지도</h3>
+    <ul class="link-list">
+      <li>
+        <a href="https://yogippop.com/">
+          <span class="l-name">요기뽑</span>
+          <span class="l-desc">전국 인형뽑기방 지도 · 원하는 인형·후기</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://bbobabogom.co.kr/">
+          <span class="l-name">뽑아보곰</span>
+          <span class="l-desc">전국 뽑기방 지도 · 인형별·역별 검색</span>
+        </a>
+      </li>
+    </ul>
+    <p class="web-note">⭐ 찜한 피규어는 이 브라우저에만 저장돼요. 최신 입고·재고는 위 매장 인스타그램과 입고 지도에서 확인하세요.</p>
+  </section>
+
+  <footer class="foot">
+    <p>2026-12-21 기준 · 매주 화·목·금 갱신 기준</p>
+    <p>가격·입고일·재고는 매장과 시점에 따라 달라질 수 있어요. 방문 전 매장 전화 확인을 권해요.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var KEY = 'radar_wish_';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var owned = document.getElementById('owned');
+  var ownedChips = owned.querySelectorAll('.owned-chips li').length;
+  var countEl = document.getElementById('count');
+  var viewNote = document.getElementById('view-note');
+  var emptyEl = document.getElementById('empty');
+  var emptyMsg = document.getElementById('empty-msg');
+  var resetBtn = document.getElementById('reset-filters');
+  var kpiNow = document.getElementById('kpi-now');
+  var kpiSoon = document.getElementById('kpi-soon');
+  var kpiOwned = document.getElementById('kpi-owned');
+  var kpiWish = document.getElementById('kpi-wish');
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('button[data-tab]'));
+  var chainBtns = Array.prototype.slice.call(document.querySelectorAll('button[data-chain]'));
+  var branchRow = document.getElementById('branch-row');
+  var branchEmpty = document.getElementById('branch-empty');
+  var branchBtns = Array.prototype.slice.call(document.querySelectorAll('button[data-branch]'));
+  var workBtns = Array.prototype.slice.call(document.querySelectorAll('button[data-work]'));
+
+  var state = { tab: 'now', chain: 'all', branch: 'all', work: 'all' };
+  /* Row 2(지점 줄)를 펼치는 체인 — 나머지 구분은 Row 2를 숨기고 branch='all' 유지 */
+  var BRANCHED_CHAINS = { funcity: true, zzang: true, wakuwaku: true };
+
+  var NOTES = {
+    now: '지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/21 기준',
+    soon: '아직 매장 입고 전 — 주황 배지는 한국 입고 예정, 네이비 배지는 일본 출시 예정',
+    wish: '⭐ 표시한 품목만 모아 봐요',
+    all: '전체 추적 목록 — 입고됨(현재)이 먼저, 입고 예정이 뒤에 나와요'
+  };
+
+  function readWish(id) {
+    try { return localStorage.getItem(KEY + id) != null; } catch (e) { return false; }
+  }
+  function writeWish(id, on) {
+    try {
+      if (on) localStorage.setItem(KEY + id, '1');
+      else localStorage.removeItem(KEY + id);
+    } catch (e) {}
+  }
+
+  /* 한 카드가 여러 작품·체인·지점에 걸칠 수 있어 data-work · data-chain · data-branch 를 공백 구분 토큰으로 읽는다.
+     예) suwon-giyu-kyoko = work "kime madoka", fencity = work "fencity jjk frieren aot miku"
+         miku-xmas = chain "zzang funcity" · branch "zzang-gangdong zzang-gangnam2 funcity-suwon"
+                     (짱오락실 강동·강남2 + 펀시티 수원매장)
+         miku-moko = chain "zzang" · branch "zzang-wolmi zzang-daejeon" (월미 짱랜드 · 대전점)
+     지점 토큰은 체인 접두어(<체인>-<지점>)라 체인이 섞이지 않는다. */
+  function tokensOf(c, attr) {
+    var raw = c.getAttribute(attr) || '';
+    var parts = raw.split(/\s+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i]) out.push(parts[i]);
+    }
+    return out;
+  }
+  function matchesTokens(c, attr, want) {
+    if (want === 'all') return true;
+    var list = tokensOf(c, attr);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] === want) return true;
+    }
+    return false;
+  }
+  function worksOf(c) { return tokensOf(c, 'data-work'); }
+  function chainsOf(c) { return tokensOf(c, 'data-chain'); }
+  function branchesOf(c) { return tokensOf(c, 'data-branch'); }
+  function matchesWork(c, work) { return matchesTokens(c, 'data-work', work); }
+  function matchesChain(c, chain) { return matchesTokens(c, 'data-chain', chain); }
+  function matchesBranch(c, branch) { return matchesTokens(c, 'data-branch', branch); }
+  function matchesTab(status, w) {
+    return state.tab === 'all' ||
+      (state.tab === 'now' && status === 'now') ||
+      (state.tab === 'soon' && status === 'soon') ||
+      (state.tab === 'wish' && w);
+  }
+
+  function syncButtons() {
+    cards.forEach(function (c) {
+      var id = c.getAttribute('data-id');
+      var on = readWish(id);
+      var btns = c.querySelectorAll('.wish');
+      for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updateChipCounts(btns, attr, counts) {
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var key = btn.getAttribute(attr);
+      var n = counts[key] || 0;
+      var num = btn.querySelector('.chip-n');
+      if (num) num.textContent = String(n);
+      var label = btn.getAttribute('data-label');
+      if (label) btn.setAttribute('aria-label', label + ' ' + n + '건');
+      if (n === 0) btn.classList.add('is-zero');
+      else btn.classList.remove('is-zero');
+    }
+  }
+
+  function labelFor(btns, attr, value) {
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute(attr) === value) return btns[i].getAttribute('data-label') || btns[i].textContent;
+    }
+    return value;
+  }
+
+  function setPressed(btns, activeBtn) {
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i] === activeBtn ? 'true' : 'false');
+    }
+  }
+
+  /* Row 2 표시 동기화 — 체인이 funcity/zzang 이면 그 체인의 지점 칩만, wakuwaku 면 안내 문구만,
+     나머지 구분이면 Row 2 전체를 숨긴다. */
+  function syncBranchRow() {
+    var ch = state.chain;
+    var open = !!BRANCHED_CHAINS[ch];
+    branchRow.hidden = !open;
+    for (var i = 0; i < branchBtns.length; i++) {
+      var b = branchBtns[i];
+      var parent = b.getAttribute('data-parent');
+      if (parent) b.hidden = !(open && parent === ch);
+      else b.hidden = !(open && ch !== 'wakuwaku');
+      b.setAttribute('aria-pressed', b.getAttribute('data-branch') === state.branch ? 'true' : 'false');
+    }
+    branchEmpty.hidden = !(open && ch === 'wakuwaku');
+  }
+
+  function render() {
+    var shown = 0;
+    var wished = 0;
+    var chainCount = { all: 0 };
+    var branchCount = { all: 0 };
+    var workCount = { all: 0 };
+    cards.forEach(function (c) {
+      var id = c.getAttribute('data-id');
+      var status = c.getAttribute('data-status');
+      var w = readWish(id);
+      if (w) wished++;
+      var okTab = matchesTab(status, w);
+      var okChain = matchesChain(c, state.chain);
+      var okBranch = matchesBranch(c, state.branch);
+      var okWork = matchesWork(c, state.work);
+      var show = okTab && okChain && okBranch && okWork;
+      c.hidden = !show;
+      if (show) shown++;
+
+      /* 체인 칩 숫자 = 지금 탭·작품 조건에서 그 체인을 눌렀을 때 보일 건수 (체인을 누르면 branch 는 전체로 초기화) */
+      if (okTab && okWork) {
+        chainCount.all++;
+        var cs = chainsOf(c);
+        for (var a = 0; a < cs.length; a++) {
+          chainCount[cs[a]] = (chainCount[cs[a]] || 0) + 1;
+        }
+      }
+      /* 지점 칩 숫자 = 지금 탭·작품 + 선택한 체인 안에서 그 지점을 눌렀을 때 보일 건수
+         (겸용 카드 miku-xmas 의 다른 체인 지점 토큰이 이 체인 칸에 새지 않도록 선택한 체인 접두어만 센다) */
+      if (okTab && okWork && okChain) {
+        branchCount.all++;
+        var bs = branchesOf(c);
+        for (var b = 0; b < bs.length; b++) {
+          if (bs[b].indexOf(state.chain + '-') === 0) branchCount[bs[b]] = (branchCount[bs[b]] || 0) + 1;
+        }
+      }
+      /* 작품 칩 숫자 = 지금 탭·체인·지점 조건에서 그 작품 칩을 눌렀을 때 보일 건수 */
+      if (okTab && okChain && okBranch) {
+        workCount.all++;
+        var ws = worksOf(c);
+        for (var i = 0; i < ws.length; i++) {
+          workCount[ws[i]] = (workCount[ws[i]] || 0) + 1;
+        }
+      }
+    });
+
+    updateChipCounts(chainBtns, 'data-chain', chainCount);
+    updateChipCounts(branchBtns, 'data-branch', branchCount);
+    updateChipCounts(workBtns, 'data-work', workCount);
+    syncBranchRow();
+
+    owned.hidden = !(state.tab === 'all' && state.chain === 'all' && state.branch === 'all' && (state.work === 'all' || state.work === 'naruto'));
+
+    countEl.textContent = shown + '건 표시 중 · 전체 ' + cards.length + '건';
+    viewNote.textContent = NOTES[state.tab] || '';
+    if (shown === 0) {
+      if (state.tab === 'wish' && wished === 0) {
+        emptyMsg.textContent = '찜한 피규어가 아직 없어요. 카드의 ★를 누르면 여기에 모여요.';
+      } else {
+        var cond = [];
+        if (state.tab === 'now') cond.push('지금 입고됨');
+        else if (state.tab === 'soon') cond.push('입고 예정');
+        else if (state.tab === 'wish') cond.push('⭐ 찜');
+        if (state.chain !== 'all') cond.push(labelFor(chainBtns, 'data-chain', state.chain));
+        if (state.branch !== 'all') cond.push(labelFor(branchBtns, 'data-branch', state.branch));
+        if (state.work !== 'all') cond.push(labelFor(workBtns, 'data-work', state.work));
+        emptyMsg.textContent = (cond.length ? cond.join(' · ') : '전체') + ' 조건에 맞는 피규어가 없어요.';
+      }
+    }
+    emptyEl.hidden = !(shown === 0);
+
+    kpiWish.textContent = String(wished);
+  }
+
+  function resetFilters() {
+    state.tab = 'now';
+    state.chain = 'all';
+    state.branch = 'all';
+    state.work = 'all';
+    for (var i = 0; i < tabBtns.length; i++) tabBtns[i].setAttribute('aria-pressed', tabBtns[i].getAttribute('data-tab') === state.tab ? 'true' : 'false');
+    for (var j = 0; j < chainBtns.length; j++) chainBtns[j].setAttribute('aria-pressed', chainBtns[j].getAttribute('data-chain') === state.chain ? 'true' : 'false');
+    for (var m = 0; m < branchBtns.length; m++) branchBtns[m].setAttribute('aria-pressed', branchBtns[m].getAttribute('data-branch') === state.branch ? 'true' : 'false');
+    for (var k = 0; k < workBtns.length; k++) workBtns[k].setAttribute('aria-pressed', workBtns[k].getAttribute('data-work') === state.work ? 'true' : 'false');
+    render();
+  }
+
+  function bindFilters() {
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.tab = btn.getAttribute('data-tab');
+        setPressed(tabBtns, btn);
+        render();
+      });
+    });
+    chainBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.chain = btn.getAttribute('data-chain');
+        state.branch = 'all'; /* 체인을 바꾸면 지점은 전체로 초기화, 지점 없는 체인이면 Row 2 숨김 */
+        setPressed(chainBtns, btn);
+        render();
+      });
+    });
+    branchBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.branch = btn.getAttribute('data-branch');
+        setPressed(branchBtns, btn);
+        render();
+      });
+    });
+    workBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.work = btn.getAttribute('data-work');
+        setPressed(workBtns, btn);
+        render();
+      });
+    });
+    resetBtn.addEventListener('click', resetFilters);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.wish') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-wish');
+    var on = !readWish(id);
+    writeWish(id, on);
+    syncButtons();
+    if (on) {
+      b.classList.remove('just');
+      void b.offsetWidth;
+      b.classList.add('just');
+    }
+    render();
+  });
+
+  kpiNow.textContent = String(cards.filter(function (c) { return c.getAttribute('data-status') === 'now'; }).length);
+  kpiSoon.textContent = String(cards.filter(function (c) { return c.getAttribute('data-status') === 'soon'; }).length);
+  kpiOwned.textContent = String(ownedChips);
+  document.getElementById('owned-n').textContent = ownedChips + '종';
+
+  bindFilters();
+  syncButtons();
+  render();
+})();
+</script>
+</body>
+</html>
