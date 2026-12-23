@@ -279,6 +279,17 @@
       line-height: 1.45;
       color: var(--quiet);
     }
+    .warn-note {
+      margin: 0 2px 12px;
+      padding: 10px 13px 10px 14px;
+      border-radius: var(--radius-s);
+      border-left: 4px solid var(--stale-bg);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
     .grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -675,7 +686,7 @@
 <header class="mast">
   <div class="wrap">
     <h1 class="display">🔔 한·일 피규어 입고 레이더</h1>
-    <p class="mast-date">2026-12-21 기준 · 매주 화·목·금 갱신 기준</p>
+    <p class="mast-date">2026-12-23 기준 · 매주 화·목·금 갱신 기준</p>
     <div class="kpis" aria-label="요약">
       <div class="kpi kpi--now"><span class="kpi-n display" id="kpi-now">28</span><span class="kpi-l">🟢 지금 입고됨</span></div>
       <div class="kpi"><span class="kpi-n display" id="kpi-soon">7</span><span class="kpi-l">🕒 입고 예정</span></div>
@@ -689,23 +700,23 @@
   <div class="wrap">
     <div class="chip-row" role="group" aria-label="입고 상태">
       <button type="button" class="chip chip--now" data-tab="now" data-label="🟢 입고됨 (현재 매장)" aria-pressed="true" aria-label="🟢 입고됨 (현재 매장) 28건">🟢 입고됨 (현재 매장)<span class="chip-n" aria-hidden="true">28</span></button>
-      <button type="button" class="chip" data-tab="soon" data-label="🕒 입고 예정" aria-pressed="false" aria-label="🕒 입고 예정 7건">🕒 입고 예정<span class="chip-n" aria-hidden="true">7</span></button>
+      <button type="button" class="chip" data-tab="soon" data-label="🕒 입고 예정" aria-pressed="false" aria-label="🕒 입고 예정 12건">🕒 입고 예정<span class="chip-n" aria-hidden="true">12</span></button>
       <button type="button" class="chip" data-tab="wish" data-label="⭐ 찜" aria-pressed="false" aria-label="⭐ 찜 0건">⭐ 찜<span class="chip-n" aria-hidden="true">0</span></button>
       <button type="button" class="chip" data-tab="done" data-label="🏁 종료됨" aria-pressed="false" aria-label="🏁 종료됨 0건">🏁 종료됨<span class="chip-n" aria-hidden="true">0</span></button>
-      <button type="button" class="chip" data-tab="all" data-label="전체" aria-pressed="false" aria-label="전체 35건">전체<span class="chip-n" aria-hidden="true">35</span></button>
+      <button type="button" class="chip" data-tab="all" data-label="전체" aria-pressed="false" aria-label="전체 40건">전체<span class="chip-n" aria-hidden="true">40</span></button>
     </div>
     <!-- ── 2단 체인 → 지점 필터 ───────────────────────────────────────
          Row 1 = 체인/구분 (data-chain), Row 2 = 선택한 체인의 지점 (data-branch).
          카드·칩 모두 공백 구분 토큰으로 여러 값 동시 매칭. 지점 토큰은 체인 접두어로 다른 체인과 섞이지 않게 한다.
 
-         [카드 data-chain → data-branch 토큰 지도 — 35장]
+         [카드 data-chain → data-branch 토큰 지도 — 40장]
          · moran (1): hidan-kakuzu → 지점 없음
          · unknown (2): sakura, frieren → 지점 없음
-         · kr-preorder (4): deidara, sasori, tsunade, sasuke → 지점 없음
-         · jp-release (3): zenos, hanayama, douma → 지점 없음
+         · kr-preorder (7): deidara, sasori, tsunade, sasuke, noir-hidan-kakuzu, noir-madara-zetsu, noir-pain-konan → 지점 없음
+         · jp-release (5): zenos, hanayama, douma, naruto-kuji-premium, noir-orochimaru-kisame → 지점 없음
          · wakuwaku (0): 아직 확인된 입고 없음 → 지점 토큰 없음 (Row 2는 안내 문구만)
          · funcity (19):
-             funcity-suwon (18) ← 카드 표기 "펀시티 수원매장 (스타필드 수원)"
+             funcity-suwon (18) ← 카드 표기 "펀시티 수원매장 (스타필드 수원)" · ⚠️ 12/22 방문 40,000원·0개 → 재방문 제외(비추)
                suwon-manhattan, suwon-eren, suwon-yui, suwon-melffy, suwon-frieren-hw,
                suwon-giyu-lum, suwon-sanji, suwon-zoro, suwon-pokemon, suwon-kaneki,
                suwon-giyu-kyoko, suwon-miku-cosmic, suwon-texas, suwon-jjk, suwon-conan,
@@ -716,11 +727,13 @@
              zzang-gangnam (2) ← "짱오락실 강남점": maomao, jinshi
              zzang-gangnam2 (1) ← "짱오락실 강남2호점": miku-xmas
              zzang-gangdong (1) ← "짱오락실 강동 이케아점": miku-xmas
-             zzang-songdo (2) ← "짱오락실 송도 트리플스트리트점": nezuko, miku-minstrel
+             zzang-songdo (3) ← "짱오락실 송도 트리플스트리트점": nezuko, miku-minstrel, miku-moko
              zzang-wolmi (1) ← "짱오락실 월미 짱랜드": miku-moko
              zzang-daejeon (2) ← "짱오락실 대전점": naruto-minato, miku-moko
+             zzang-gwangju-cheomdan (1) ← "짱오락실 광주 첨단점": miku-moko
+             zzang-hongdae (1) ← "짱오락실 홍대점": miku-moko
            ※ miku-xmas = data-chain "zzang funcity" · data-branch "zzang-gangdong zzang-gangnam2 funcity-suwon"
-           ※ miku-moko = 짱오락실 월미 짱랜드 12/19 · 대전점 12/18 → 두 지점 모두 매칭
+           ※ miku-moko = 짱오락실 대전·광주 첨단·홍대·송도 12/18 · 월미 짱랜드 12/19 → 다섯 지점 모두 매칭
          새 입고 추가 시: 카드에 data-chain · data-branch 토큰을 넣고, 새 지점이면 Row 2에
          data-parent="<체인>" · data-branch="<체인>-<지점>" · data-label="<카드 표기 지점명>" 칩을 추가한다. -->
     <div class="chip-row" id="chain-row" role="group" aria-label="체인별 필터">
@@ -736,7 +749,7 @@
     <!-- Row 2 — 체인을 고르면 펼쳐지는 지점 줄. 기본은 hidden, 지점 없는 구분(전체·모란·예약/발매·일본 발매·지점 미확인)에선 숨기고 branch='all'로 초기화 -->
     <div class="chip-row chip-row--branch" id="branch-row" role="group" aria-label="지점별 필터" hidden>
       <button type="button" class="chip chip--branch" data-branch="all" data-label="지점 전체" aria-pressed="true" aria-label="지점 전체 0건">전체<span class="chip-n" aria-hidden="true">0</span></button>
-      <button type="button" class="chip chip--branch" data-branch="funcity-suwon" data-parent="funcity" data-label="스타필드 수원점" aria-pressed="false" aria-label="스타필드 수원점 18건">스타필드 수원점<span class="chip-n" aria-hidden="true">18</span></button>
+      <button type="button" class="chip chip--branch" data-branch="funcity-suwon" data-parent="funcity" data-label="스타필드 수원점 (비추)" aria-pressed="false" aria-label="스타필드 수원점 (비추) 18건">스타필드 수원점 (비추)<span class="chip-n" aria-hidden="true">18</span></button>
       <button type="button" class="chip chip--branch" data-branch="funcity-kondae" data-parent="funcity" data-label="건대점" aria-pressed="false" aria-label="건대점 1건">건대점<span class="chip-n" aria-hidden="true">1</span></button>
       <button type="button" class="chip chip--branch" data-branch="zzang-gangnam" data-parent="zzang" data-label="강남점" aria-pressed="false" aria-label="강남점 2건">강남점<span class="chip-n" aria-hidden="true">2</span></button>
       <button type="button" class="chip chip--branch" data-branch="zzang-gangnam2" data-parent="zzang" data-label="강남2호점" aria-pressed="false" aria-label="강남2호점 1건">강남2호점<span class="chip-n" aria-hidden="true">1</span></button>
@@ -744,11 +757,13 @@
       <button type="button" class="chip chip--branch" data-branch="zzang-songdo" data-parent="zzang" data-label="송도 트리플스트리트점" aria-pressed="false" aria-label="송도 트리플스트리트점 2건">송도 트리플스트리트점<span class="chip-n" aria-hidden="true">2</span></button>
       <button type="button" class="chip chip--branch" data-branch="zzang-wolmi" data-parent="zzang" data-label="월미 짱랜드" aria-pressed="false" aria-label="월미 짱랜드 1건">월미 짱랜드<span class="chip-n" aria-hidden="true">1</span></button>
       <button type="button" class="chip chip--branch" data-branch="zzang-daejeon" data-parent="zzang" data-label="대전점" aria-pressed="false" aria-label="대전점 2건">대전점<span class="chip-n" aria-hidden="true">2</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-gwangju-cheomdan" data-parent="zzang" data-label="광주 첨단점" aria-pressed="false" aria-label="광주 첨단점 1건">광주 첨단점<span class="chip-n" aria-hidden="true">1</span></button>
+      <button type="button" class="chip chip--branch" data-branch="zzang-hongdae" data-parent="zzang" data-label="홍대점" aria-pressed="false" aria-label="홍대점 1건">홍대점<span class="chip-n" aria-hidden="true">1</span></button>
       <span class="branch-empty" id="branch-empty" hidden>아직 확인된 지점 입고 없음</span>
     </div>
     <div class="chip-row" role="group" aria-label="작품">
-      <button type="button" class="chip chip--work" data-work="all" data-label="전체" aria-pressed="true" aria-label="전체 35건">전체<span class="chip-n" aria-hidden="true">35</span></button>
-      <button type="button" class="chip chip--work" data-work="naruto" data-label="나루토" aria-pressed="false" aria-label="나루토 7건">나루토<span class="chip-n" aria-hidden="true">7</span></button>
+      <button type="button" class="chip chip--work" data-work="all" data-label="전체" aria-pressed="true" aria-label="전체 40건">전체<span class="chip-n" aria-hidden="true">40</span></button>
+      <button type="button" class="chip chip--work" data-work="naruto" data-label="나루토" aria-pressed="false" aria-label="나루토 12건">나루토<span class="chip-n" aria-hidden="true">12</span></button>
       <button type="button" class="chip chip--work" data-work="miku" data-label="하츠네 미쿠" aria-pressed="false" aria-label="하츠네 미쿠 6건">하츠네 미쿠<span class="chip-n" aria-hidden="true">6</span></button>
       <button type="button" class="chip chip--work" data-work="kime" data-label="귀멸의 칼날" aria-pressed="false" aria-label="귀멸의 칼날 5건">귀멸의 칼날<span class="chip-n" aria-hidden="true">5</span></button>
       <button type="button" class="chip chip--work" data-work="frieren" data-label="장송의 프리렌" aria-pressed="false" aria-label="장송의 프리렌 3건">장송의 프리렌<span class="chip-n" aria-hidden="true">3</span></button>
@@ -772,8 +787,9 @@
 </nav>
 
 <main class="wrap">
-  <p class="count" id="count" aria-live="polite">28건 표시 중 · 전체 35건</p>
-  <p class="view-note" id="view-note">지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/19 기준</p>
+  <p class="count" id="count" aria-live="polite">28건 표시 중 · 전체 40건</p>
+  <p class="view-note" id="view-note">지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/22 기준</p>
+  <p class="warn-note" id="warn-note">⚠️ 재방문 제외: <strong>펀시티 스타필드 수원점</strong> — 12/22 방문 40,000원·0개(세팅 빽빽·카드 전용). 입고 기록은 참고용으로만 남겨 둬요.</p>
 
   <section class="grid" id="grid" aria-label="피규어 입고 카드">
 
@@ -784,6 +800,7 @@
       <div class="shot">
         <img src="./img/hidan-kakuzu.webp" alt="제일복권 나루토 질풍전 히단·카쿠즈 편 재판매 이미지" loading="lazy" decoding="async" />
         <span class="badge b-now">🟢 지금 입고</span>
+        <span class="badge b-stale badge--stack">⚠️ 오래됨 · 종료 가능</span>
         <button type="button" class="done-toggle" data-done="hidan-kakuzu" aria-pressed="false" aria-label="제일복권 히단·카쿠즈 편 (재판매) 종료됨으로 표시">🏁 종료됨</button>
         <button type="button" class="wish" data-wish="hidan-kakuzu" aria-pressed="false" aria-label="제일복권 히단·카쿠즈 편 찜하기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
@@ -792,10 +809,10 @@
       <div class="body">
         <p class="work">나루토</p>
         <h3 class="name">제일복권 히단·카쿠즈 편 (재판매)</h3>
-        <p class="note">라스트원: 나루토 풍둔 나선수리검 · 모란 피규어던전!</p>
+        <p class="note">라스트원: 나루토 풍둔 나선수리검 · 모란 피규어던전! (확인 11/25 · 4주 경과)</p>
         <ul class="facts">
           <li><span class="k">매장</span><span class="v">성남 모란 피규어던전</span></li>
-          <li><span class="k">입고</span><span class="v">26.12 재판매 확인</span></li>
+          <li><span class="k">입고</span><span class="v">26.11.25 확인 (재판매)</span></li>
           <li><span class="k">가격</span><span class="v v--price">1회 790엔 · 국내 쿠지</span></li>
         </ul>
         <a class="go" href="https://duckarchive.kr/places/341fcf56-b054-4e0e-b7b1-d45eb85d5e35">피규어던전 확인</a>
@@ -832,7 +849,7 @@
       <div class="shot">
         <img src="./img/sakura.jpg" alt="하루노 사쿠라 VIBRATION STARS 피규어" loading="lazy" decoding="async" />
         <span class="badge b-now">🟢 지금 입고</span>
-        <span class="badge b-unknown badge--stack">날짜·지점 미확인</span>
+        <span class="badge b-stale badge--stack">⚠️ 오래됨 · 날짜·지점 미확인</span>
         <button type="button" class="done-toggle" data-done="sakura" aria-pressed="false" aria-label="하루노 사쿠라 VIBRATION STARS 종료됨으로 표시">🏁 종료됨</button>
         <button type="button" class="wish" data-wish="sakura" aria-pressed="false" aria-label="하루노 사쿠라 VIBRATION STARS 찜하기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
@@ -841,7 +858,7 @@
       <div class="body">
         <p class="work">나루토</p>
         <h3 class="name">하루노 사쿠라 VIBRATION STARS</h3>
-        <p class="note">한국 입고 완료 · 입고 날짜·지점 미확인</p>
+        <p class="note">일본 26.10.06 출시 후 한국 입고 완료 · 입고 날짜·지점 미확인 · 3주 초과</p>
         <ul class="facts">
           <li><span class="k">일본</span><span class="v">26.10.06 출시</span></li>
           <li><span class="k">한국</span><span class="v">입고 완료</span></li>
@@ -876,7 +893,7 @@
     </article>
 
     <!-- 5. 하츠네 미쿠 하이 프리미엄 모코모코 크리스마스 Ver. -->
-    <article class="card" data-id="miku-moko" data-work="miku" data-chain="zzang" data-branch="zzang-wolmi zzang-daejeon" data-region="kr" data-status="now">
+    <article class="card" data-id="miku-moko" data-work="miku" data-chain="zzang" data-branch="zzang-wolmi zzang-daejeon zzang-gwangju-cheomdan zzang-hongdae zzang-songdo" data-region="kr" data-status="now">
       <div class="shot">
         <img src="./img/miku-moko.webp" alt="하츠네 미쿠 하이 프리미엄 모코모코 크리스마스 Ver. 피규어" loading="lazy" decoding="async" />
         <span class="badge b-now">🟢 지금 입고</span>
@@ -893,7 +910,7 @@
           <li><span class="k">제조</span><span class="v">세가 하이 프리미엄</span></li>
           <li><span class="k">일본</span><span class="v">26.12.11 출시</span></li>
           <li><span class="k">크기</span><span class="v">약 21cm (5×21cm)</span></li>
-          <li><span class="k">매장</span><span class="v">짱오락실 월미 짱랜드 12/19 · 대전점 12/18</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 대전·광주 첨단·홍대·송도 12/18 · 월미 짱랜드 12/19 (공략영상 홍대 확인)</span></li>
         </ul>
         <a class="go" href="https://bbobking.com/f/hatsune-miku-hpm-mokomoko-christmas/">뽑킹 입고·공략 보기</a>
       </div>
@@ -918,7 +935,7 @@
           <li><span class="k">제조</span><span class="v">세가 FIGURIZMα</span></li>
           <li><span class="k">일본</span><span class="v">26.11.27 출시</span></li>
           <li><span class="k">크기</span><span class="v">약 27cm</span></li>
-          <li><span class="k">매장</span><span class="v">짱오락실 강동 이케아점 12/19 · 강남2호점 11/10 (날짜 확인 필요) · 펀시티 수원매장 12/21</span></li>
+          <li><span class="k">매장</span><span class="v">짱오락실 강동 이케아점 12/19 · 강남2호점 11/10 (날짜 확인 필요) · 펀시티 수원매장 12/21 ⚠️ 재방문 제외</span></li>
         </ul>
         <a class="go" href="https://bbobking.com/f/hatsune-miku-figurizm-alpha-christmas-2026/">뽑킹 입고·공략 보기</a>
       </div>
@@ -1050,7 +1067,8 @@
     </article>
 
 
-    <!-- ─────────── 펀시티 수원매장 · 2026-12-21 인스타 릴스 (STAGE 01~18) ─────────── -->
+    <!-- ─────────── 펀시티 수원매장 · 2026-12-21 인스타 릴스 (STAGE 01~18) ───────────
+         ⚠️ 12/22 직접 방문 후 40,000원·0개 → 재방문 제외(블랙리스트). 입고 기록만 참고용으로 유지 -->
 
     <!-- S01. 우마무스메 맨하탄 카페 Trio-Try-iT · 펀시티 수원매장 -->
     <article class="card" data-id="suwon-manhattan" data-work="umamusume" data-chain="funcity" data-branch="funcity-suwon" data-region="kr" data-status="now">
@@ -1567,6 +1585,80 @@
       </div>
     </article>
 
+    <!-- Noir Edge Collection 히단 & 카쿠즈 (KR 27.01 예정) -->
+    <article class="card" data-id="noir-hidan-kakuzu" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-plan">🇰🇷 한국 예정</span>
+          <div class="head-tools">
+            <button type="button" class="done-toggle done-toggle--inline" data-done="noir-hidan-kakuzu" aria-pressed="false" aria-label="Noir Edge Collection 히단 &amp; 카쿠즈 종료됨으로 표시">🏁 종료됨</button>
+            <button type="button" class="wish wish--inline" data-wish="noir-hidan-kakuzu" aria-pressed="false" aria-label="Noir Edge Collection 히단 &amp; 카쿠즈 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+          </div>
+        </div>
+        <p class="work">나루토</p>
+        <h3 class="name">Noir Edge Collection 히단 &amp; 카쿠즈</h3>
+        <p class="note">“불사 콤비” 2종 아소트 · 보유 이타치와 같은 시리즈</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.01 등장 예정</span></li>
+          <li><span class="k">한국</span><span class="v">27.01 예정</span></li>
+          <li><span class="k">가격</span><span class="v v--price">대원샵 23,000원</span></li>
+          <li><span class="k">크기</span><span class="v">약 23cm</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/brand/81/">Noir Edge 라인업</a>
+      </div>
+    </article>
+
+    <!-- Noir Edge Collection 우치하 마다라(토비) & 젯수 (KR 27.03 예정) -->
+    <article class="card" data-id="noir-madara-zetsu" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-plan">🇰🇷 한국 예정</span>
+          <div class="head-tools">
+            <button type="button" class="done-toggle done-toggle--inline" data-done="noir-madara-zetsu" aria-pressed="false" aria-label="Noir Edge Collection 우치하 마다라(토비) &amp; 젯수 종료됨으로 표시">🏁 종료됨</button>
+            <button type="button" class="wish wish--inline" data-wish="noir-madara-zetsu" aria-pressed="false" aria-label="Noir Edge Collection 우치하 마다라(토비) &amp; 젯수 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+          </div>
+        </div>
+        <p class="work">나루토</p>
+        <h3 class="name">Noir Edge Collection 우치하 마다라(토비) &amp; 젯수</h3>
+        <p class="note">“마다라(토비)·젯수” 2종 아소트</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.02 등장 예정</span></li>
+          <li><span class="k">한국</span><span class="v">27.03 예정</span></li>
+          <li><span class="k">가격</span><span class="v v--price">선주문 23,000원</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/brand/81/">Noir Edge 라인업</a>
+      </div>
+    </article>
+
+    <!-- Noir Edge Collection 페인 & 코난 (KR 27.03 예정) -->
+    <article class="card" data-id="noir-pain-konan" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-plan">🇰🇷 한국 예정</span>
+          <div class="head-tools">
+            <button type="button" class="done-toggle done-toggle--inline" data-done="noir-pain-konan" aria-pressed="false" aria-label="Noir Edge Collection 페인 &amp; 코난 종료됨으로 표시">🏁 종료됨</button>
+            <button type="button" class="wish wish--inline" data-wish="noir-pain-konan" aria-pressed="false" aria-label="Noir Edge Collection 페인 &amp; 코난 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+          </div>
+        </div>
+        <p class="work">나루토</p>
+        <h3 class="name">Noir Edge Collection 페인 &amp; 코난</h3>
+        <p class="note">“페인·코난” 2종 아소트</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.02 등장 예정</span></li>
+          <li><span class="k">한국</span><span class="v">27.03 예정</span></li>
+          <li><span class="k">가격</span><span class="v v--price">예약 23,000원</span></li>
+          <li><span class="k">크기</span><span class="v">코난 약 22cm · 페인 약 23cm</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/brand/81/">Noir Edge 라인업</a>
+      </div>
+    </article>
+
     <!-- 16. 원펀맨 Grandista 제노스 (JP 12/22) -->
     <article class="card" data-id="zenos" data-work="onepunch" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
       <div class="body">
@@ -1582,7 +1674,7 @@
         <p class="work">원펀맨</p>
         <h3 class="name">원펀맨 Grandista 제노스</h3>
         <ul class="facts">
-          <li><span class="k">일본</span><span class="v">26.12.22(화) 출시 예정</span></li>
+          <li><span class="k">일본</span><span class="v">26.12.22(화) 출시 · 한국 입고 미확인</span></li>
           <li><span class="k">시리즈</span><span class="v">Grandista</span></li>
         </ul>
         <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
@@ -1604,7 +1696,7 @@
         <p class="work">바키</p>
         <h3 class="name">바키 Grandista 하나야마</h3>
         <ul class="facts">
-          <li><span class="k">일본</span><span class="v">26.12.22(화) 출시 예정</span></li>
+          <li><span class="k">일본</span><span class="v">26.12.22(화) 출시 · 한국 입고 미확인</span></li>
           <li><span class="k">시리즈</span><span class="v">Grandista</span></li>
         </ul>
         <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
@@ -1630,6 +1722,54 @@
           <li><span class="k">시리즈</span><span class="v">Grandista</span></li>
         </ul>
         <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+      </div>
+    </article>
+
+    <!-- 반프레 쿠지 PREMIUM 나루토 질풍전 우즈마키 나루토 (JP 27.02.27) -->
+    <article class="card" data-id="naruto-kuji-premium" data-work="naruto" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-jp">🇯🇵 일본 출시</span>
+          <div class="head-tools">
+            <button type="button" class="done-toggle done-toggle--inline" data-done="naruto-kuji-premium" aria-pressed="false" aria-label="반프레 쿠지 PREMIUM 우즈마키 나루토 종료됨으로 표시">🏁 종료됨</button>
+            <button type="button" class="wish wish--inline" data-wish="naruto-kuji-premium" aria-pressed="false" aria-label="반프레 쿠지 PREMIUM 우즈마키 나루토 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+          </div>
+        </div>
+        <p class="work">나루토</p>
+        <h3 class="name">반프레 쿠지 PREMIUM 우즈마키 나루토</h3>
+        <p class="note">나루토 반프레 쿠지 첫 출시 · 약 30cm 3색</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.02.27(토) 발매</span></li>
+          <li><span class="k">가격</span><span class="v v--price">1회 10,000엔</span></li>
+          <li><span class="k">크기</span><span class="v">약 30cm</span></li>
+          <li><span class="k">구성</span><span class="v">브러시·애니메·메탈릭 컬러 3종</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/campaign/341/">반프레스토 공식 보기</a>
+      </div>
+    </article>
+
+    <!-- Noir Edge Collection 오로치마루 & 호시가키 키사메 (JP 27.03) -->
+    <article class="card" data-id="noir-orochimaru-kisame" data-work="naruto" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
+      <div class="body">
+        <div class="plain-head">
+          <span class="badge b-jp">🇯🇵 일본 출시</span>
+          <div class="head-tools">
+            <button type="button" class="done-toggle done-toggle--inline" data-done="noir-orochimaru-kisame" aria-pressed="false" aria-label="Noir Edge Collection 오로치마루 &amp; 호시가키 키사메 종료됨으로 표시">🏁 종료됨</button>
+            <button type="button" class="wish wish--inline" data-wish="noir-orochimaru-kisame" aria-pressed="false" aria-label="Noir Edge Collection 오로치마루 &amp; 호시가키 키사메 찜하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+          </button>
+          </div>
+        </div>
+        <p class="work">나루토</p>
+        <h3 class="name">Noir Edge Collection 오로치마루 &amp; 호시가키 키사메</h3>
+        <p class="note">“오로치마루·키사메” 2종 아소트 · 한국 예약 정보는 아직 없어요</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.03 등장 예정</span></li>
+          <li><span class="k">한국</span><span class="v">미정</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/brand/81/">Noir Edge 라인업</a>
       </div>
     </article>
 
@@ -1675,6 +1815,12 @@
         <a href="https://bbobking.com/arcades/bundang-seohyeon/">
           <span class="l-name">분당 서현 짱오락실</span>
           <span class="l-desc">블루홀플라자 1층 · 070-7777-3727</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/funcity_adeco_official/">
+          <span class="l-name">펀시티 스타필드 수원점 ⚠️ 비추</span>
+          <span class="l-desc">12/22 방문 40,000원·0개 · 재방문 제외(블랙리스트) · 카드 전용</span>
         </a>
       </li>
       <li>
@@ -1742,7 +1888,7 @@
   </section>
 
   <footer class="foot">
-    <p>2026-12-21 기준 · 매주 화·목·금 갱신 기준</p>
+    <p>2026-12-23 기준 · 매주 화·목·금 갱신 기준</p>
     <p>가격·입고일·재고는 매장과 시점에 따라 달라질 수 있어요. 방문 전 매장 전화 확인을 권해요.</p>
   </footer>
 </main>
@@ -1782,7 +1928,7 @@
   var BRANCHED_CHAINS = { funcity: true, zzang: true, wakuwaku: true };
 
   var NOTES = {
-    now: '지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/21 기준',
+    now: '지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/22 기준',
     soon: '아직 매장 입고 전 — 주황 배지는 한국 입고 예정, 네이비 배지는 일본 출시 예정',
     wish: '⭐ 표시한 품목만 모아 봐요',
     done: '🏁 종료됨으로 표시한 품목 — 카드의 ↩ 복구를 누르면 다시 진행 중 목록으로 돌아와요',
