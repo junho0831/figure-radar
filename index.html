@@ -679,6 +679,274 @@
     }
     .foot p { margin: 0; }
     .foot p + p { margin-top: 3px; }
+    /* ── 화면 전환 (🔔 입고 레이더 · 📖 시리즈 도감) ───────────── */
+    .mode-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: 16px;
+      background: var(--fill);
+    }
+    .mode-btn {
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--quiet);
+      font: inherit;
+      font-size: clamp(14px, 4vw, 17px);
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .15s ease-out, color .15s ease-out, transform .12s ease-out;
+    }
+    .mode-btn:active { transform: scale(.98); }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .14);
+    }
+
+    /* ── 📖 시리즈 도감 (흑백 ↔ 컬러 · 연도별) ───────────────────── */
+    .dex-view { padding-top: 16px; padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
+    .dex-head h2 {
+      margin: 0;
+      font-size: clamp(25px, 7vw, 36px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+    .dex-sub {
+      margin: 4px 0 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .dex-progress {
+      height: 18px;
+      border-radius: 999px;
+      background: var(--fill);
+      overflow: hidden;
+    }
+    .dex-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B 0%, var(--accent) 100%);
+      transition: width .45s cubic-bezier(.22, .8, .3, 1);
+    }
+    .dex-progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2px 10px;
+      margin-top: 6px;
+    }
+    .dex-progress-label { font-size: 14px; font-weight: 800; color: var(--quiet); }
+    .dex-progress-count { font-size: 16px; font-weight: 800; color: var(--text); }
+
+    .dex-filters { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 4px; }
+    .dex-chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+      padding: 1px 0 2px;
+    }
+    .dex-chip-row::-webkit-scrollbar { display: none; }
+    .dex-chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .12s ease-out, background-color .16s ease-out, color .16s ease-out;
+    }
+    .dex-chip:active { transform: scale(.96); }
+    .dex-chip .n { margin-left: 4px; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+    .dex-chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+    .dex-chip[aria-pressed="true"] .n { color: var(--on-key); opacity: .85; }
+
+    .dex-hint {
+      margin: 8px 2px 2px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--quiet);
+    }
+
+    .dex-sections { margin-top: 6px; }
+    .dex-sec { margin-top: 20px; }
+    .dex-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin: 0 0 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--fill);
+    }
+    .dex-sec-head span {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .dex-sec-head em {
+      font-style: normal;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--quiet);
+      white-space: nowrap;
+    }
+
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (min-width: 620px) { .dex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 980px) { .dex-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .dex-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+      border: 2px solid var(--fill);
+      text-align: left;
+      font: inherit;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .15s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .dex-card:active { transform: scale(.98); }
+    .dex-card.is-owned {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(232, 93, 4, .22);
+    }
+    .dex-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dex-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: none;
+      opacity: 1;
+      transition: filter .5s ease, opacity .5s ease, transform .35s ease;
+    }
+    .dex-card.is-unowned .dex-thumb img { filter: grayscale(100%); opacity: .55; }
+    .dex-card.is-owned .dex-thumb img { filter: none; opacity: 1; }
+    .dex-noimg {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      background: var(--fill);
+      color: var(--quiet);
+      text-align: center;
+      transition: filter .5s ease, opacity .5s ease;
+    }
+    .dex-noimg b { font-size: 14.5px; font-weight: 800; line-height: 1.25; word-break: keep-all; }
+    .dex-noimg i { font-style: normal; font-size: 12.5px; font-weight: 700; opacity: .85; }
+    .dex-card.is-unowned .dex-noimg { filter: grayscale(100%); opacity: .65; }
+
+    .dex-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 9px 3px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: .02em;
+      line-height: 1.15;
+    }
+    .dex-badge--get { background: var(--now-bg); color: var(--now-ink); box-shadow: 0 2px 6px rgba(0, 0, 0, .28); }
+    .dex-badge--miss { background: var(--navy); color: var(--on-navy); }
+
+    .dex-body { display: flex; flex-direction: column; gap: 4px; padding: 9px 10px 11px; min-width: 0; }
+    .dex-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+    .dex-tags span {
+      display: inline-block;
+      max-width: 100%;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dex-work-tag { background: var(--fill); color: var(--quiet); }
+    .dex-series-tag { background: var(--accent-soft); color: var(--accent-ink); }
+    .dex-card.is-unowned .dex-series-tag { background: var(--fill); color: var(--quiet); }
+
+    .dex-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .dex-meta {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--quiet);
+      overflow-wrap: anywhere;
+    }
+    .dex-empty {
+      margin: 24px 0;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--card);
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--quiet);
+    }
+
   </style>
 </head>
 <body>
@@ -698,6 +966,11 @@
 
 <nav class="filters" aria-label="필터">
   <div class="wrap">
+    <div class="mode-row" role="group" aria-label="화면 전환">
+      <button type="button" class="mode-btn" data-mode="radar" aria-pressed="true">🔔 입고 레이더</button>
+      <button type="button" class="mode-btn" data-mode="dex" aria-pressed="false">📖 시리즈 도감</button>
+    </div>
+    <div id="radar-filters">
     <div class="chip-row" role="group" aria-label="입고 상태">
       <button type="button" class="chip chip--now" data-tab="now" data-label="🟢 입고됨 (현재 매장)" aria-pressed="true" aria-label="🟢 입고됨 (현재 매장) 28건">🟢 입고됨 (현재 매장)<span class="chip-n" aria-hidden="true">28</span></button>
       <button type="button" class="chip" data-tab="soon" data-label="🕒 입고 예정" aria-pressed="false" aria-label="🕒 입고 예정 12건">🕒 입고 예정<span class="chip-n" aria-hidden="true">12</span></button>
@@ -783,10 +1056,11 @@
       <button type="button" class="chip chip--work" data-work="madoka" data-label="마도카 마기카" aria-pressed="false" aria-label="마도카 마기카 1건">마도카 마기카<span class="chip-n" aria-hidden="true">1</span></button>
       <button type="button" class="chip chip--work" data-work="fencity" data-label="펀시티 라인업" aria-pressed="false" aria-label="펀시티 라인업 1건">펀시티 라인업<span class="chip-n" aria-hidden="true">1</span></button>
     </div>
+    </div>
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="radar-main">
   <p class="count" id="count" aria-live="polite">28건 표시 중 · 전체 40건</p>
   <p class="view-note" id="view-note">지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/22 기준</p>
   <p class="warn-note" id="warn-note">⚠️ 재방문 제외: <strong>펀시티 스타필드 수원점</strong> — 12/22 방문 40,000원·0개(세팅 빽빽·카드 전용). 입고 기록은 참고용으로만 남겨 둬요.</p>
@@ -1893,6 +2167,32 @@
   </footer>
 </main>
 
+<section class="wrap dex-view" id="dex-view" hidden aria-label="시리즈 도감">
+  <div class="dex-head">
+    <h2>📖 시리즈 도감</h2>
+    <p class="dex-sub" id="dex-sub">보유 0종 / 전체 271종 · 0%</p>
+    <div class="dex-progress" id="dex-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="수집 달성률">
+      <div class="dex-progress-fill" id="dex-progress-fill"></div>
+    </div>
+    <div class="dex-progress-meta">
+      <span class="dex-progress-label" id="dex-progress-label">전체</span>
+      <b class="dex-progress-count" id="dex-progress-count">보유 0종 / 전체 271종 · 0%</b>
+    </div>
+  </div>
+
+  <div class="dex-filters" aria-label="도감 필터">
+    <div class="dex-chip-row" id="dex-own-row" role="group" aria-label="보유 필터"></div>
+    <div class="dex-chip-row" id="dex-work-row" role="group" aria-label="작품 필터"></div>
+    <div class="dex-chip-row" id="dex-series-row" role="group" aria-label="시리즈 필터"></div>
+    <div class="dex-chip-row" id="dex-year-row" role="group" aria-label="연도 필터"></div>
+  </div>
+
+  <p class="dex-hint">카드를 누르면 보유(풀컬러) ↔ 미보유(흑백)로 바뀌어요. 체크한 내용은 이 브라우저에만 저장돼요. (공식 경품 라인업 기준 · 보유 여부는 직접 체크)</p>
+
+  <div class="dex-sections" id="dex-sections"></div>
+</section>
+
+<script src="dex-data.js"></script>
 <script>
 (function () {
   var KEY = 'radar_wish_';
@@ -2244,5 +2544,336 @@
   render();
 })();
 </script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 📖 시리즈 도감 — 공개용(방문자 브라우저에만 보유 표시 저장, 기본값 전체 미보유) */
+  var DEX = (window.DEX_ITEMS && Object.prototype.toString.call(window.DEX_ITEMS) === '[object Array]') ? window.DEX_ITEMS : [];
+  var KEY = 'radar_dex_';
+  var DEX_YEAR_ORDER = ['2027', '2026', '2025', '2024', '~2023', 'unknown'];
+  var DEX_YEAR_LABELS = { '2027': '2027 예정', '2026': '2026', '2025': '2025', '2024': '2024', '~2023': '~2023', 'unknown': '연도 미확인' };
+  var DEX_WORK_PRIMARY = ['naruto', 'jjk', 'kime', 'jojo', 'miku', 'baki', 'boruto'];
+  var dexState = { own: 'all', work: 'all', series: 'all', year: 'all' };
+  var dexWorkOrder = [];
+  var dexSeriesOrder = [];
+  var dexYearPresent = [];
+
+  var radarMain = document.getElementById('radar-main');
+  var radarFilters = document.getElementById('radar-filters');
+  var dexView = document.getElementById('dex-view');
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.mode-btn[data-mode]'));
+  var appMode = 'radar';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function setText(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = String(val);
+  }
+  function dexFind(id) {
+    for (var i = 0; i < DEX.length; i++) if (DEX[i].id === id) return DEX[i];
+    return null;
+  }
+  function dexYearBucket(y) {
+    if (y === null || y === undefined || y === '' || isNaN(Number(y))) return 'unknown';
+    var n = Number(y);
+    if (n >= 2027) return '2027';
+    if (n >= 2024) return String(n);
+    return '~2023';
+  }
+  function dexIsOwned(it) {
+    try { return localStorage.getItem(KEY + it.id) === '1'; } catch (e) { return false; }
+  }
+  function dexSetOwned(id, on) {
+    try {
+      if (on) localStorage.setItem(KEY + id, '1');
+      else localStorage.removeItem(KEY + id);
+    } catch (e) {}
+  }
+  function dexPass(it, except) {
+    if (except !== 'work' && dexState.work !== 'all' && it.work !== dexState.work) return false;
+    if (except !== 'series' && dexState.series !== 'all' && it.series !== dexState.series) return false;
+    if (except !== 'year' && dexState.year !== 'all' && dexYearBucket(it.year) !== dexState.year) return false;
+    if (except !== 'own') {
+      var own = dexIsOwned(it);
+      if (dexState.own === 'owned' && !own) return false;
+      if (dexState.own === 'unowned' && own) return false;
+    }
+    return true;
+  }
+  function dexWorkLabelOf(code) {
+    for (var i = 0; i < DEX.length; i++) if (DEX[i].work === code) return DEX[i].workLabel;
+    return code;
+  }
+  function dexInitOrders() {
+    var wc = {}, sc = {}, yc = {};
+    for (var i = 0; i < DEX.length; i++) {
+      var it = DEX[i];
+      wc[it.work] = (wc[it.work] || 0) + 1;
+      sc[it.series] = (sc[it.series] || 0) + 1;
+      var yb = dexYearBucket(it.year); yc[yb] = (yc[yb] || 0) + 1;
+    }
+    dexWorkOrder = [];
+    for (var p = 0; p < DEX_WORK_PRIMARY.length; p++) if (wc[DEX_WORK_PRIMARY[p]]) dexWorkOrder.push(DEX_WORK_PRIMARY[p]);
+    var restW = [];
+    for (var w in wc) if (Object.prototype.hasOwnProperty.call(wc, w) && dexWorkOrder.indexOf(w) === -1) restW.push(w);
+    restW.sort(function (a, b) { return wc[b] - wc[a]; });
+    dexWorkOrder = dexWorkOrder.concat(restW);
+    dexSeriesOrder = [];
+    for (var s in sc) if (Object.prototype.hasOwnProperty.call(sc, s)) dexSeriesOrder.push(s);
+    dexSeriesOrder.sort(function (a, b) { return (sc[b] - sc[a]) || (a < b ? -1 : 1); });
+    dexYearPresent = [];
+    for (var y = 0; y < DEX_YEAR_ORDER.length; y++) if (yc[DEX_YEAR_ORDER[y]]) dexYearPresent.push(DEX_YEAR_ORDER[y]);
+  }
+  function dexChipBtn(key, val, label, active, n) {
+    return '<button class="dex-chip" type="button" data-dex-key="' + key + '" data-dex-val="' + esc(val) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + esc(label) + ' <span class="n">' + n + '</span></button>';
+  }
+  function dexCounts(mapFn, except) {
+    var c = {};
+    for (var i = 0; i < DEX.length; i++) {
+      var it = DEX[i];
+      if (!dexPass(it, except)) continue;
+      var k = mapFn(it);
+      c[k] = (c[k] || 0) + 1;
+    }
+    return c;
+  }
+  function renderDexOwnRow() {
+    var el = document.getElementById('dex-own-row'); if (!el) return;
+    var total = 0, own = 0, un = 0;
+    for (var i = 0; i < DEX.length; i++) {
+      var it = DEX[i];
+      if (!dexPass(it, 'own')) continue;
+      total += 1;
+      if (dexIsOwned(it)) own += 1; else un += 1;
+    }
+    var h = '';
+    h += dexChipBtn('own', 'all', '전체', dexState.own === 'all', total);
+    h += dexChipBtn('own', 'owned', '🟡 보유만', dexState.own === 'owned', own);
+    h += dexChipBtn('own', 'unowned', '⬜ 미보유만', dexState.own === 'unowned', un);
+    el.innerHTML = h;
+  }
+  function renderDexWorkRow() {
+    var el = document.getElementById('dex-work-row'); if (!el) return;
+    var c = dexCounts(function (it) { return it.work; }, 'work');
+    var total = 0;
+    for (var i = 0; i < DEX.length; i++) if (dexPass(DEX[i], 'work')) total += 1;
+    var h = dexChipBtn('work', 'all', '작품 전체', dexState.work === 'all', total);
+    for (var w = 0; w < dexWorkOrder.length; w++) {
+      var code = dexWorkOrder[w];
+      h += dexChipBtn('work', code, dexWorkLabelOf(code), dexState.work === code, c[code] || 0);
+    }
+    el.innerHTML = h;
+  }
+  function renderDexSeriesRow() {
+    var el = document.getElementById('dex-series-row'); if (!el) return;
+    var c = dexCounts(function (it) { return it.series; }, 'series');
+    var total = 0;
+    for (var i = 0; i < DEX.length; i++) if (dexPass(DEX[i], 'series')) total += 1;
+    var h = dexChipBtn('series', 'all', '시리즈 전체', dexState.series === 'all', total);
+    for (var s = 0; s < dexSeriesOrder.length; s++) {
+      var name = dexSeriesOrder[s];
+      var n = c[name] || 0;
+      if (!n && dexState.series !== name) continue;
+      h += dexChipBtn('series', name, name, dexState.series === name, n);
+    }
+    el.innerHTML = h;
+  }
+  function renderDexYearRow() {
+    var el = document.getElementById('dex-year-row'); if (!el) return;
+    var c = dexCounts(function (it) { return dexYearBucket(it.year); }, 'year');
+    var total = 0;
+    for (var i = 0; i < DEX.length; i++) if (dexPass(DEX[i], 'year')) total += 1;
+    var h = dexChipBtn('year', 'all', '연도 전체', dexState.year === 'all', total);
+    for (var y = 0; y < dexYearPresent.length; y++) {
+      var key = dexYearPresent[y];
+      var n = c[key] || 0;
+      if (!n && dexState.year !== key) continue;
+      h += dexChipBtn('year', key, DEX_YEAR_LABELS[key], dexState.year === key, n);
+    }
+    el.innerHTML = h;
+  }
+  function dexScopeLabel() {
+    var parts = [];
+    if (dexState.work !== 'all') parts.push(dexWorkLabelOf(dexState.work));
+    if (dexState.series !== 'all') parts.push(dexState.series);
+    if (dexState.year !== 'all') parts.push(DEX_YEAR_LABELS[dexState.year]);
+    return parts.length ? parts.join(' · ') : '전체';
+  }
+  function updateDexProgress() {
+    var scope = 0, owned = 0;
+    for (var i = 0; i < DEX.length; i++) {
+      var it = DEX[i];
+      if (!dexPass(it, 'own')) continue;
+      scope += 1;
+      if (dexIsOwned(it)) owned += 1;
+    }
+    var pct = scope ? Math.round((owned / scope) * 100) : 0;
+    var fill = document.getElementById('dex-progress-fill');
+    if (fill) fill.style.width = pct + '%';
+    var bar = document.getElementById('dex-progress');
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    setText('dex-progress-label', dexScopeLabel());
+    setText('dex-progress-count', '보유 ' + owned + '종 / 전체 ' + scope + '종 · ' + pct + '%');
+    setText('dex-sub', '보유 ' + owned + '종 / 전체 ' + scope + '종 · ' + pct + '%');
+  }
+  function dexSort(a, b) {
+    var da = a.date || '', db = b.date || '';
+    if (da !== db) return da < db ? 1 : -1;
+    if (a.series !== b.series) return a.series < b.series ? -1 : 1;
+    if (a.name !== b.name) return a.name < b.name ? -1 : 1;
+    return a.id < b.id ? -1 : 1;
+  }
+  function dexCardHtml(it) {
+    var own = dexIsOwned(it);
+    var src = it.img || '';
+    var h = '';
+    h += '<button class="dex-card ' + (own ? 'is-owned' : 'is-unowned') + '" type="button" data-dex-id="' + esc(it.id) + '" aria-pressed="' + (own ? 'true' : 'false') + '" aria-label="' + esc(it.name + (own ? ' — 보유 중, 누르면 미보유로' : ' — 미보유, 누르면 보유로')) + '">';
+    h += '<div class="dex-thumb">';
+    if (src) h += '<img src="' + esc(src) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async" />';
+    else h += '<span class="dex-noimg"><b>' + esc(it.series || it.workLabel) + '</b><i>이미지 없음</i></span>';
+    h += '<span class="dex-badge ' + (own ? 'dex-badge--get' : 'dex-badge--miss') + '">' + (own ? 'GET' : '미획득') + '</span>';
+    h += '</div>';
+    h += '<div class="dex-body">';
+    h += '<p class="dex-tags"><span class="dex-work-tag">' + esc(it.workLabel) + '</span><span class="dex-series-tag">' + esc(it.series) + '</span></p>';
+    h += '<p class="dex-name">' + esc(it.name) + '</p>';
+    var meta = [];
+    if (it.dateLabel) meta.push(it.dateLabel);
+    if (it.size) meta.push(it.size);
+    if (meta.length) h += '<p class="dex-meta">' + esc(meta.join(' · ')) + '</p>';
+    h += '</div></button>';
+    return h;
+  }
+  function renderDexSections() {
+    var wrap = document.getElementById('dex-sections'); if (!wrap) return;
+    var groups = {}, visible = 0;
+    for (var i = 0; i < DEX.length; i++) {
+      var it = DEX[i];
+      if (!dexPass(it, 'none')) continue;
+      visible += 1;
+      var b = dexYearBucket(it.year);
+      (groups[b] = groups[b] || []).push(it);
+    }
+    if (!visible) {
+      wrap.innerHTML = '<p class="dex-empty">조건에 맞는 피규어가 없어요. 위 필터를 바꿔 보세요.</p>';
+      return;
+    }
+    var h = '';
+    for (var y = 0; y < DEX_YEAR_ORDER.length; y++) {
+      var key = DEX_YEAR_ORDER[y];
+      var arr = groups[key];
+      if (!arr || !arr.length) continue;
+      arr = arr.slice().sort(dexSort);
+      var owned = 0;
+      for (var k = 0; k < arr.length; k++) if (dexIsOwned(arr[k])) owned += 1;
+      var head = key === 'unknown' ? '연도 미확인' : (key === '2027' ? '2027년 · 출시 예정' : (key === '~2023' ? '2023년 이하' : key + '년'));
+      h += '<section class="dex-sec" data-dex-year="' + esc(key) + '">';
+      h += '<h3 class="dex-sec-head"><span>' + esc(head) + '</span><em>보유 ' + owned + ' / 전체 ' + arr.length + '종</em></h3>';
+      h += '<div class="dex-grid">';
+      for (var c = 0; c < arr.length; c++) h += dexCardHtml(arr[c]);
+      h += '</div></section>';
+    }
+    wrap.innerHTML = h;
+  }
+  function updateDexSectionHeads() {
+    var secs = document.querySelectorAll('#dex-sections .dex-sec');
+    for (var i = 0; i < secs.length; i++) {
+      var cards = secs[i].querySelectorAll('.dex-card');
+      var own = secs[i].querySelectorAll('.dex-card.is-owned');
+      var em = secs[i].querySelector('.dex-sec-head em');
+      if (em) em.textContent = '보유 ' + own.length + ' / 전체 ' + cards.length + '종';
+    }
+  }
+  function renderDex() {
+    if (!DEX.length) return;
+    renderDexOwnRow();
+    renderDexWorkRow();
+    renderDexSeriesRow();
+    renderDexYearRow();
+    updateDexProgress();
+    renderDexSections();
+  }
+  function dexApplyCardState(card, it, own) {
+    if (!card) return;
+    card.classList.toggle('is-owned', own);
+    card.classList.toggle('is-unowned', !own);
+    card.setAttribute('aria-pressed', own ? 'true' : 'false');
+    card.setAttribute('aria-label', it.name + (own ? ' — 보유 중, 누르면 미보유로' : ' — 미보유, 누르면 보유로'));
+    var badge = card.querySelector('.dex-badge');
+    if (badge) { badge.className = 'dex-badge ' + (own ? 'dex-badge--get' : 'dex-badge--miss'); badge.textContent = own ? 'GET' : '미획득'; }
+  }
+  function dexToggle(id) {
+    var it = dexFind(id); if (!it) return;
+    var next = !dexIsOwned(it);
+    dexSetOwned(id, next);
+    if (dexState.own !== 'all') {
+      renderDex();
+      return;
+    }
+    var card = document.querySelector('.dex-card[data-dex-id="' + id + '"]');
+    dexApplyCardState(card, it, next);
+    updateDexSectionHeads();
+    updateDexProgress();
+    renderDexOwnRow();
+  }
+  function handleDexChip(dk, dv) {
+    if (dk === 'own') dexState.own = dv;
+    else if (dk === 'work') {
+      dexState.work = dv;
+      if (dv !== 'all' && dexState.series !== 'all') {
+        var okS = false;
+        for (var i = 0; i < DEX.length; i++) { if (DEX[i].work === dv && DEX[i].series === dexState.series) { okS = true; break; } }
+        if (!okS) dexState.series = 'all';
+      }
+    } else if (dk === 'series') {
+      dexState.series = dv;
+      if (dv !== 'all' && dexState.work !== 'all') {
+        var okW = false;
+        for (var j = 0; j < DEX.length; j++) { if (DEX[j].series === dv && DEX[j].work === dexState.work) { okW = true; break; } }
+        if (!okW) dexState.work = 'all';
+      }
+    } else if (dk === 'year') dexState.year = dv;
+    renderDex();
+  }
+
+  function setMode(next, noScroll) {
+    appMode = next === 'dex' ? 'dex' : 'radar';
+    try { sessionStorage.setItem('radar.mode', appMode); } catch (e) {}
+    for (var i = 0; i < modeBtns.length; i++) {
+      modeBtns[i].setAttribute('aria-pressed', modeBtns[i].getAttribute('data-mode') === appMode ? 'true' : 'false');
+    }
+    if (radarMain) radarMain.hidden = appMode === 'dex';
+    if (radarFilters) radarFilters.hidden = appMode === 'dex';
+    if (dexView) dexView.hidden = appMode !== 'dex';
+    if (appMode === 'dex') renderDex();
+    if (!noScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var mb = t.closest('.mode-btn[data-mode]');
+    if (mb) { setMode(mb.getAttribute('data-mode')); return; }
+    var card = t.closest('.dex-card[data-dex-id]');
+    if (card) { dexToggle(card.getAttribute('data-dex-id')); return; }
+    var chip = t.closest('.dex-chip[data-dex-key]');
+    if (chip) { handleDexChip(chip.getAttribute('data-dex-key'), chip.getAttribute('data-dex-val')); return; }
+  });
+
+  dexInitOrders();
+  var startMode = 'radar';
+  try {
+    var m0 = sessionStorage.getItem('radar.mode');
+    if (m0 === 'dex' || m0 === 'radar') startMode = m0;
+  } catch (e) {}
+  setMode(startMode, true);
+})();
+</script>
+
 </body>
 </html>
