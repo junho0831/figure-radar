@@ -954,10 +954,10 @@
 <header class="mast">
   <div class="wrap">
     <h1 class="display">🔔 한·일 피규어 입고 레이더</h1>
-    <p class="mast-date">2026-12-23 기준 · 매주 화·목·금 갱신 기준</p>
+    <p class="mast-date">2026-12-26 기준 · 매주 화·목·금 갱신 기준</p>
     <div class="kpis" aria-label="요약">
       <div class="kpi kpi--now"><span class="kpi-n display" id="kpi-now">28</span><span class="kpi-l">🟢 지금 입고됨</span></div>
-      <div class="kpi"><span class="kpi-n display" id="kpi-soon">7</span><span class="kpi-l">🕒 입고 예정</span></div>
+      <div class="kpi"><span class="kpi-n display" id="kpi-soon">14</span><span class="kpi-l">🕒 입고 예정</span></div>
       <div class="kpi"><span class="kpi-n display" id="kpi-owned">9종</span><span class="kpi-l">보유 중<small>(오사카 · <span id="kpi-owned-boxes">11박스</span>)</small></span></div>
       <div class="kpi kpi--wish"><span class="kpi-n display" id="kpi-wish">0</span><span class="kpi-l">⭐ 찜</span></div>
     </div>
@@ -973,20 +973,20 @@
     <div id="radar-filters">
     <div class="chip-row" role="group" aria-label="입고 상태">
       <button type="button" class="chip chip--now" data-tab="now" data-label="🟢 입고됨 (현재 매장)" aria-pressed="true" aria-label="🟢 입고됨 (현재 매장) 28건">🟢 입고됨 (현재 매장)<span class="chip-n" aria-hidden="true">28</span></button>
-      <button type="button" class="chip" data-tab="soon" data-label="🕒 입고 예정" aria-pressed="false" aria-label="🕒 입고 예정 12건">🕒 입고 예정<span class="chip-n" aria-hidden="true">12</span></button>
+      <button type="button" class="chip" data-tab="soon" data-label="🕒 입고 예정" aria-pressed="false" aria-label="🕒 입고 예정 14건">🕒 입고 예정<span class="chip-n" aria-hidden="true">14</span></button>
       <button type="button" class="chip" data-tab="wish" data-label="⭐ 찜" aria-pressed="false" aria-label="⭐ 찜 0건">⭐ 찜<span class="chip-n" aria-hidden="true">0</span></button>
       <button type="button" class="chip" data-tab="done" data-label="🏁 종료됨" aria-pressed="false" aria-label="🏁 종료됨 0건">🏁 종료됨<span class="chip-n" aria-hidden="true">0</span></button>
-      <button type="button" class="chip" data-tab="all" data-label="전체" aria-pressed="false" aria-label="전체 40건">전체<span class="chip-n" aria-hidden="true">40</span></button>
+      <button type="button" class="chip" data-tab="all" data-label="전체" aria-pressed="false" aria-label="전체 42건">전체<span class="chip-n" aria-hidden="true">42</span></button>
     </div>
     <!-- ── 2단 체인 → 지점 필터 ───────────────────────────────────────
          Row 1 = 체인/구분 (data-chain), Row 2 = 선택한 체인의 지점 (data-branch).
          카드·칩 모두 공백 구분 토큰으로 여러 값 동시 매칭. 지점 토큰은 체인 접두어로 다른 체인과 섞이지 않게 한다.
 
-         [카드 data-chain → data-branch 토큰 지도 — 40장]
+         [카드 data-chain → data-branch 토큰 지도 — 42장]
          · moran (1): hidan-kakuzu → 지점 없음
          · unknown (2): sakura, frieren → 지점 없음
          · kr-preorder (7): deidara, sasori, tsunade, sasuke, noir-hidan-kakuzu, noir-madara-zetsu, noir-pain-konan → 지점 없음
-         · jp-release (5): zenos, hanayama, douma, naruto-kuji-premium, noir-orochimaru-kisame → 지점 없음
+         · jp-release (7): zenos, hanayama, douma, naruto-kuji-premium, noir-orochimaru-kisame, naruto-kurama-naberu, naruto-akatsuki-blanket → 지점 없음
          · wakuwaku (0): 아직 확인된 입고 없음 → 지점 토큰 없음 (Row 2는 안내 문구만)
          · funcity (19):
              funcity-suwon (18) ← 카드 표기 "펀시티 수원매장 (스타필드 수원)" · ⚠️ 12/22 방문 40,000원·0개 → 재방문 제외(비추)
@@ -1035,8 +1035,8 @@
       <span class="branch-empty" id="branch-empty" hidden>아직 확인된 지점 입고 없음</span>
     </div>
     <div class="chip-row" role="group" aria-label="작품">
-      <button type="button" class="chip chip--work" data-work="all" data-label="전체" aria-pressed="true" aria-label="전체 40건">전체<span class="chip-n" aria-hidden="true">40</span></button>
-      <button type="button" class="chip chip--work" data-work="naruto" data-label="나루토" aria-pressed="false" aria-label="나루토 12건">나루토<span class="chip-n" aria-hidden="true">12</span></button>
+      <button type="button" class="chip chip--work" data-work="all" data-label="전체" aria-pressed="true" aria-label="전체 42건">전체<span class="chip-n" aria-hidden="true">42</span></button>
+      <button type="button" class="chip chip--work" data-work="naruto" data-label="나루토" aria-pressed="false" aria-label="나루토 14건">나루토<span class="chip-n" aria-hidden="true">14</span></button>
       <button type="button" class="chip chip--work" data-work="miku" data-label="하츠네 미쿠" aria-pressed="false" aria-label="하츠네 미쿠 6건">하츠네 미쿠<span class="chip-n" aria-hidden="true">6</span></button>
       <button type="button" class="chip chip--work" data-work="kime" data-label="귀멸의 칼날" aria-pressed="false" aria-label="귀멸의 칼날 5건">귀멸의 칼날<span class="chip-n" aria-hidden="true">5</span></button>
       <button type="button" class="chip chip--work" data-work="frieren" data-label="장송의 프리렌" aria-pressed="false" aria-label="장송의 프리렌 3건">장송의 프리렌<span class="chip-n" aria-hidden="true">3</span></button>
@@ -1061,7 +1061,7 @@
 </nav>
 
 <main class="wrap" id="radar-main">
-  <p class="count" id="count" aria-live="polite">28건 표시 중 · 전체 40건</p>
+  <p class="count" id="count" aria-live="polite">28건 표시 중 · 전체 42건</p>
   <p class="view-note" id="view-note">지금 한국 매장에 실제로 깔려 있는 품목 — 매장 인스타·공략영상 12/12~12/22 기준</p>
   <p class="warn-note" id="warn-note">⚠️ 재방문 제외: <strong>펀시티 스타필드 수원점</strong> — 12/22 방문 40,000원·0개(세팅 빽빽·카드 전용). 입고 기록은 참고용으로만 남겨 둬요.</p>
 
@@ -1768,7 +1768,7 @@
 
     <!-- ─────────── 🕒 입고 예정 ─────────── -->
 
-    <!-- 12. Noir Edge Collection 데이다라 (KR 27.01 예정) -->
+    <!-- 12. Noir Edge Collection 데이다라 (JP 27.01.28(목) · KR 27.01 예정) -->
     <article class="card" data-id="deidara" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
       <div class="shot">
         <img src="./img/deidara.jpg" alt="Noir Edge Collection 데이다라 피규어" loading="lazy" decoding="async" />
@@ -1781,17 +1781,19 @@
       <div class="body">
         <p class="work">나루토</p>
         <h3 class="name">Noir Edge Collection 데이다라</h3>
-        <p class="note">보유 중인 이타치와 같은 시리즈!</p>
+        <p class="note">보유 중인 이타치와 같은 시리즈! · 데이다라 &amp; 사소리 2종 아소트</p>
         <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.01.28(목) 등장 예정</span></li>
           <li><span class="k">한국</span><span class="v">27.01 예정</span></li>
           <li><span class="k">가격</span><span class="v v--price">대원샵 23,000원</span></li>
+          <li><span class="k">크기</span><span class="v">약 22~23cm (전 2종)</span></li>
           <li><span class="k">시리즈</span><span class="v">Noir Edge Collection</span></li>
         </ul>
-        <a class="go" href="https://duckarchive.kr/figure?work=naruto">덕아카이브 나루토 일정</a>
+        <a class="go" href="https://bsp-prize.jp/item/2842500/">반프레스토 공식 보기</a>
       </div>
     </article>
 
-    <!-- 13. Noir Edge Collection 사소리 (KR 27.01 예정) -->
+    <!-- 13. Noir Edge Collection 사소리 (JP 27.01.28(목) · KR 27.01 예정) -->
     <article class="card" data-id="sasori" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
       <div class="shot">
         <img src="./img/sasori.jpg" alt="Noir Edge Collection 사소리 피규어" loading="lazy" decoding="async" />
@@ -1804,13 +1806,15 @@
       <div class="body">
         <p class="work">나루토</p>
         <h3 class="name">Noir Edge Collection 사소리</h3>
-        <p class="note">아카츠키 3인방 완성!</p>
+        <p class="note">아카츠키 3인방 완성! · 데이다라 &amp; 사소리 2종 아소트</p>
         <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.01.28(목) 등장 예정</span></li>
           <li><span class="k">한국</span><span class="v">27.01 예정</span></li>
           <li><span class="k">가격</span><span class="v v--price">대원샵 23,000원</span></li>
+          <li><span class="k">크기</span><span class="v">약 22~23cm (전 2종)</span></li>
           <li><span class="k">시리즈</span><span class="v">Noir Edge Collection</span></li>
         </ul>
-        <a class="go" href="https://duckarchive.kr/figure?work=naruto">덕아카이브 나루토 일정</a>
+        <a class="go" href="https://bsp-prize.jp/item/2842500/">반프레스토 공식 보기</a>
       </div>
     </article>
 
@@ -1837,7 +1841,7 @@
       </div>
     </article>
 
-    <!-- 15. 인계조형열전 우치하 사스케 (KR 27.02~03 예정) -->
+    <!-- 15. 인계조형열전 우치하 사스케 (JP 27.01.26(화) · KR 27.02~03 예정) -->
     <article class="card" data-id="sasuke" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
       <div class="shot">
         <img src="./img/sasuke.jpg" alt="인계조형열전 우치하 사스케 피규어" loading="lazy" decoding="async" />
@@ -1851,15 +1855,16 @@
         <p class="work">나루토</p>
         <h3 class="name">인계조형열전 우치하 사스케</h3>
         <ul class="facts">
-          <li><span class="k">일본</span><span class="v">27.01 발매</span></li>
+          <li><span class="k">일본</span><span class="v">27.01.26(화) 등장 예정</span></li>
           <li><span class="k">한국</span><span class="v">27.02~03 예정</span></li>
           <li><span class="k">가격</span><span class="v v--price">팝업몬스터 22,000원</span></li>
+          <li><span class="k">크기</span><span class="v">약 19cm (전 1종)</span></li>
         </ul>
-        <a class="go" href="https://bsp-prize.jp/">반프레스토 스케줄</a>
+        <a class="go" href="https://bsp-prize.jp/item/2840224/">반프레스토 공식 보기</a>
       </div>
     </article>
 
-    <!-- Noir Edge Collection 히단 & 카쿠즈 (KR 27.01 예정) -->
+    <!-- Noir Edge Collection 히단 & 카쿠즈 (JP 27.01.28(목) · KR 27.01 예정) -->
     <article class="card" data-id="noir-hidan-kakuzu" data-work="naruto" data-chain="kr-preorder" data-branch="" data-region="kr" data-status="soon">
       <div class="body">
         <div class="plain-head">
@@ -1875,12 +1880,12 @@
         <h3 class="name">Noir Edge Collection 히단 &amp; 카쿠즈</h3>
         <p class="note">“불사 콤비” 2종 아소트 · 보유 이타치와 같은 시리즈</p>
         <ul class="facts">
-          <li><span class="k">일본</span><span class="v">27.01 등장 예정</span></li>
+          <li><span class="k">일본</span><span class="v">27.01.28(목) 등장 예정</span></li>
           <li><span class="k">한국</span><span class="v">27.01 예정</span></li>
           <li><span class="k">가격</span><span class="v v--price">대원샵 23,000원</span></li>
-          <li><span class="k">크기</span><span class="v">약 23cm</span></li>
+          <li><span class="k">크기</span><span class="v">약 23cm (전 2종)</span></li>
         </ul>
-        <a class="go" href="https://bsp-prize.jp/brand/81/">Noir Edge 라인업</a>
+        <a class="go" href="https://bsp-prize.jp/item/2842501/">반프레스토 공식 보기</a>
       </div>
     </article>
 
@@ -2047,6 +2052,52 @@
       </div>
     </article>
 
+    <!-- NARUTO ねそべりポーズぬいぐるみ～陽の九喇嘛と陰の九喇嘛～ (JP 27.01.07(목)) -->
+    <article class="card" data-id="naruto-kurama-naberu" data-work="naruto" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
+      <div class="shot">
+        <img src="./img/kurama-naberu.webp" alt="나루토 ねそべり 포즈 인형 ~양의 구라마 &amp; 음의 구라마~" loading="lazy" decoding="async" />
+        <span class="badge b-jp">🇯🇵 일본 출시</span>
+        <button type="button" class="done-toggle" data-done="naruto-kurama-naberu" aria-pressed="false" aria-label="나루토 ねそべり 포즈 인형 ~양의 구라마 &amp; 음의 구라마~ 종료됨으로 표시">🏁 종료됨</button>
+        <button type="button" class="wish" data-wish="naruto-kurama-naberu" aria-pressed="false" aria-label="나루토 ねそべり 포즈 인형 ~양의 구라마 &amp; 음의 구라마~ 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">나루토 ねそべり 포즈 인형 ~양의 구라마 &amp; 음의 구라마~</h3>
+        <p class="note">나루토의 파트너 구라마가 눕혀 놓은 포즈 인형 · 양/음 2종 아소트</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.01.07(목) 등장 예정</span></li>
+          <li><span class="k">크기</span><span class="v">약 16cm (전 2종)</span></li>
+          <li><span class="k">한국</span><span class="v">미확인</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/item/2805060/">반프레스토 공식 보기</a>
+      </div>
+    </article>
+
+    <!-- NARUTO “暁”ダイカットブランケット (JP 27.01.19(화)) -->
+    <article class="card" data-id="naruto-akatsuki-blanket" data-work="naruto" data-chain="jp-release" data-branch="" data-region="jp" data-status="soon">
+      <div class="shot">
+        <img src="./img/akatsuki-blanket.webp" alt="나루토 “아카츠키” 다이컷 담요" loading="lazy" decoding="async" />
+        <span class="badge b-jp">🇯🇵 일본 출시</span>
+        <button type="button" class="done-toggle" data-done="naruto-akatsuki-blanket" aria-pressed="false" aria-label="나루토 “아카츠키” 다이컷 담요 종료됨으로 표시">🏁 종료됨</button>
+        <button type="button" class="wish" data-wish="naruto-akatsuki-blanket" aria-pressed="false" aria-label="나루토 “아카츠키” 다이컷 담요 찜하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.68 6.13.74-4.55 4.22 1.22 6.06L12 17.05l-5.42 3.05 1.22-6.06L3.25 9.82l6.13-.74z"/></svg>
+        </button>
+      </div>
+      <div class="body">
+        <p class="work">나루토</p>
+        <h3 class="name">나루토 “아카츠키” 다이컷 담요</h3>
+        <p class="note">아카츠키 구름 모양의 큰 담요 · 털이 긴 원단</p>
+        <ul class="facts">
+          <li><span class="k">일본</span><span class="v">27.01.19(화) 등장 예정</span></li>
+          <li><span class="k">크기</span><span class="v">약 72cm · 가로 약 110cm (전 1종)</span></li>
+          <li><span class="k">한국</span><span class="v">미확인</span></li>
+        </ul>
+        <a class="go" href="https://bsp-prize.jp/item/2903848/">반프레스토 공식 보기</a>
+      </div>
+    </article>
+
   </section>
 
   <div class="empty" id="empty" hidden>
@@ -2162,7 +2213,7 @@
   </section>
 
   <footer class="foot">
-    <p>2026-12-23 기준 · 매주 화·목·금 갱신 기준</p>
+    <p>2026-12-26 기준 · 매주 화·목·금 갱신 기준</p>
     <p>가격·입고일·재고는 매장과 시점에 따라 달라질 수 있어요. 방문 전 매장 전화 확인을 권해요.</p>
   </footer>
 </main>
